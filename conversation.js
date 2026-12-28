@@ -522,15 +522,23 @@ function setupVoice() {
     timer,
     limit,
     next,
-    silent = 0;
+    idleSince = 0,
+    failures = 0;
   const report = (v) => (label.textContent = v);
   function sync() {
-    mic.disabled = !Recognition || !!job;
-    mic.setAttribute("aria-pressed", String(!!listener));
+    mic.disabled = !Recognition || (!continuous && !!job);
+    mic.setAttribute("aria-pressed", String(continuous || !!listener));
     mic.setAttribute(
       "aria-label",
-      listener ? "Cancel microphone" : "Start microphone",
+      continuous
+        ? "End voice chat"
+        : listener
+          ? "Cancel microphone"
+          : canSpeak
+            ? "Start hands-free voice chat"
+            : "Start microphone",
     );
+    mic.title = mic.getAttribute("aria-label");
     loop.disabled = !Recognition || !canSpeak || (!continuous && !!job);
     loop.setAttribute("aria-pressed", String(continuous));
     loop.textContent = continuous ? "End conversation" : "Start voice chat";
@@ -560,11 +568,11 @@ function setupVoice() {
     interrupt();
     report(reason);
   }
-  function again() {
+  function again(delay = 420) {
     if (continuous)
       next = setTimeout(() => {
         if (continuous && !job) listen();
-      }, 420);
+      }, delay);
     else report(hint);
   }
   function read(text) {
@@ -613,26 +621,35 @@ function setupVoice() {
       sync();
       report("Waiting for microphone…");
       timer = setTimeout(() => {
-        if (listener === r) stop("Listening timed out. Tap to restart.");
+        if (listener === r) silence();
       }, 30000);
       r.onstart = () => {
-        if (listener === r)
-          report(
-            continuous
-              ? "Listening… Say “end conversation” to stop."
-              : "Listening… Tap the mic to cancel.",
-          );
+        if (listener !== r) return;
+        if (!idleSince) idleSince = Date.now();
+        report(
+          continuous
+            ? "Listening… Say “end conversation” to stop."
+            : "Listening… Tap the mic to cancel.",
+        );
       };
       function silence() {
         if (listener !== r) return;
         interrupt();
-        if (continuous && silent++ < 1) again();
-        else stop("No speech detected. Tap to try again.");
+        if (continuous && idleSince && Date.now() - idleSince < 60000) {
+          report("Still here. Listening again…");
+          again(700);
+        } else stop("No speech detected. Tap to try again.");
       }
       r.onend = silence;
       r.onerror = (e) => {
         if (listener !== r) return;
         if (e.error === "no-speech") return silence();
+        if (continuous && e.error === "network" && failures < 2) {
+          interrupt();
+          report("Reconnecting to speech service…");
+          again(1000 * ++failures);
+          return;
+        }
         stop(
           {
             "not-allowed":
@@ -653,7 +670,7 @@ function setupVoice() {
         if (!parts.every((p) => p.isFinal))
           return report("Listening… " + text.slice(-58));
         interrupt();
-        silent = 0;
+        idleSince = failures = 0;
         if (
           /^(please )?(stop|cancel|end( the)? (conversation|voice chat|chat|call)|stop listening|goodbye)[.!?]*$/i.test(
             text,
@@ -673,11 +690,12 @@ function setupVoice() {
   }
   loop.onclick = () => {
     if (continuous) {
+      if (job) cancel();
       stop("Voice chat ended.");
       return;
     }
     continuous = true;
-    silent = 0;
+    idleSince = failures = 0;
     limit = setTimeout(
       () => stop("Voice chat ended after ten minutes."),
       600000,
@@ -685,8 +703,8 @@ function setupVoice() {
     listen();
   };
   mic.onclick = () => {
-    if (listener || continuous)
-      return stop("Listening cancelled. Tap the mic to try again.");
+    if (canSpeak) return loop.onclick();
+    if (listener) return stop("Listening cancelled. Tap the mic to try again.");
     listen();
   };
   speaker.onclick = () => {
