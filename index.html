@@ -1,100 +1,141 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>Jaymin Patel — Applied AI & Software Architecture</title
-  ><link rel="stylesheet" href="studio.css" />
-  <header>
-    <a class="brand" href="#intro"
-      ><img src="jp-photo.jpg" alt="" />Jaymin Patel</a
-    >
-    <nav>
-      <a href="#work">Selected work</a
-      ><button id="motion" aria-label="Pause animations">Ⅱ</button
-      ><a class="contact" href="#contact">Get in touch ↗</a>
-    </nav>
-  </header>
-  <main id="intro">
-    <section class="hero">
-      <canvas aria-hidden="true"></canvas>
-      <div class="eyebrow">
-        ● &nbsp; JAYMIN PATEL &nbsp; / &nbsp; ENGINEERING PORTFOLIO
-      </div>
-      <h1>
-        Applied AI<span>.</span><br /><em
-          >Software architecture<span>.</span></em
-        >
-      </h1>
-      <p>
-        7+ years building web and mobile products. My latest project helps
-        retailers forecast demand and review purchase plans.
-        <a
-          style="color: var(--m)"
-          href="https://jaymin2969.github.io/stockroom-agent/"
-          >Try Stockroom Agent ↗</a
-        >
-      </p>
-      <section class="guide" aria-label="Interactive portfolio guide">
-        <div class="label">
-          <b class="wave"><u></u><u></u><u></u><u></u><u></u></b> PORTFOLIO
-          GUIDE <small>Curated answers · Runs locally</small>
-        </div>
-        <div id="dialogue" role="log" aria-live="polite"></div>
-        <form>
-          <input
-            aria-label="Ask about Jaymin’s work"
-            placeholder="Ask about Jaymin…"
-            maxlength="300"
-            required
-            autocomplete="off"
-          /><button aria-label="Ask question">↑</button>
-        </form>
-        <div class="chips">
-          <button>How does Stockroom work?</button
-          ><button>Show AI projects</button
-          ><button>How does search work?</button
-          ><button>What’s his stack?</button><button>Contact Jaymin</button>
-        </div>
-        <details>
-          <summary>About this guide</summary>
-          <p>
-            Questions are matched to topics on this device and disappear on
-            reload. Answers come from Jaymin’s portfolio. To speak with Jaymin,
-            <a href="#contact">get in touch</a>.
-          </p>
-        </details>
-      </section>
-    </section>
-    <section id="work">
-      <div class="eyebrow">01 &nbsp; / &nbsp; SELECTED WORK</div>
-      <h2>Inside the <em>systems.</em></h2>
-      <div id="tabs"></div>
-      <div id="study">
-        <div>
-          <div id="focus"></div>
-          <h3></h3>
-          <p id="story"></p>
-          <div id="links"></div>
-        </div>
-        <div class="diagram">
-          <div class="label">DATA FLOW <small>Select a step</small></div>
-          <div id="steps"></div>
-          <div id="note" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-    <section id="contact">
-      <div class="eyebrow">02 &nbsp; / &nbsp; DIRECT CONTACT</div>
-      <h2>Talk to <em>Jaymin.</em></h2>
-      <a href="mailto:pateljaymin2969@gmail.com">pateljaymin2969@gmail.com ↗</a>
-      <button id="copy">Copy email</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jaymin Patel — Applied AI & Software Architecture</title>
+    <meta
+      name="description"
+      content="Explore Jaymin Patel’s applied AI projects, architecture decisions and work across mobile, web and streaming."
+    />
+    <link rel="stylesheet" href="atelier.css" />
+  </head>
+  <body id="intro">
+    <header>
+      <a class="brand" href="#intro"
+        ><img src="jp-photo.jpg" alt="" />Jaymin Patel</a
+      >
       <nav>
-        <a href="https://linkedin.com/in/jayminpatel">LinkedIn ↗</a
+        <a href="#work">Work</a
         ><a href="https://github.com/Jaymin2969">GitHub ↗</a
-        ><a href="profile.json">Profile JSON ↗</a>
+        ><button data-chat>Ask the guide</button
+        ><a class="primary" href="#contact">Contact me ↗</a>
       </nav>
-    </section>
-  </main>
-  <script src="studio.js?v=stockroom"></script>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="bio">
+          <div class="eyebrow">
+            <i></i> Applied AI &amp; software architecture
+          </div>
+          <h1>Jaymin <em>Patel</em></h1>
+          <p class="lead">
+            I build AI tools for the decisions people make every day.
+          </p>
+          <p>
+            7+ years developing web, mobile and streaming products. My latest
+            project helps retailers decide what to reorder before stock runs
+            out.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#work">Explore my work ↓</a
+            ><a
+              class="plain"
+              href="https://jaymin2969.github.io/stockroom-agent/"
+              >Try Stockroom ↗</a
+            >
+          </div>
+        </div>
+        <figure>
+          <svg
+            id="art"
+            viewBox="0 0 620 510"
+            role="img"
+            aria-label="Animated exploded view of Stockroom’s data, forecasting and purchasing layers"
+          ></svg>
+          <figcaption>
+            <a href="#work">Fig. 01 &nbsp; / &nbsp; Stockroom Agent</a
+            ><button id="motion" aria-label="Pause animations">Ⅱ</button>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="prompt">
+        <div class="promptHead">
+          <b class="wave"><u></u><u></u><u></u><u></u><u></u></b>
+          <div>
+            <strong>Ask my portfolio guide</strong>
+            <div id="starter">What would you like to know?</div>
+          </div>
+        </div>
+        <div class="shortcuts">
+          <button data-question="I need some help">I need help</button
+          ><button data-question="I’m hiring">I’m hiring</button
+          ><button data-question="Show me an AI project">AI projects</button
+          ><button class="round" data-chat aria-label="Open conversation">
+            ↗
+          </button>
+        </div>
+      </section>
+      <dialog aria-labelledby="guideTitle">
+        <section class="guide">
+          <div class="chathead">
+            <b class="wave"><u></u><u></u><u></u><u></u><u></u></b>
+            <div>
+              <strong id="guideTitle">Jaymin’s portfolio guide</strong
+              ><small>Automated · Replies stay in this tab</small>
+            </div>
+            <button id="reset">Restart</button
+            ><button id="close" aria-label="Close conversation">×</button>
+          </div>
+          <div id="dialogue" role="log" aria-live="polite"></div>
+          <div class="chips"></div>
+          <form>
+            <input
+              aria-label="Message the portfolio guide"
+              placeholder="What can I help you with?"
+              maxlength="400"
+              required
+              autocomplete="off"
+            /><button aria-label="Send message">↑</button>
+          </form>
+          <div class="direct">
+            Prefer to speak directly?
+            <a href="mailto:pateljaymin2969@gmail.com">Email Jaymin ↗</a>
+          </div>
+        </section>
+      </dialog>
+      <section id="work">
+        <div class="eyebrow">01 &nbsp; / &nbsp; ARCHITECTURE CASE STUDIES</div>
+        <h2>Selected <em>work.</em></h2>
+        <div id="tabs"></div>
+        <div id="study">
+          <div>
+            <div id="focus"></div>
+            <h3></h3>
+            <p id="story"></p>
+            <div id="links"></div>
+          </div>
+          <div class="diagram">
+            <div class="label">DATA FLOW <small>Select a step</small></div>
+            <div id="steps"></div>
+            <div id="note" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="eyebrow">02 &nbsp; / &nbsp; DIRECT CONTACT</div>
+        <h2>Talk to <em>Jaymin.</em></h2>
+        <a href="mailto:pateljaymin2969@gmail.com"
+          >pateljaymin2969@gmail.com ↗</a
+        >
+        <button id="copy">Copy email</button>
+        <nav>
+          <a href="https://linkedin.com/in/jayminpatel">LinkedIn ↗</a
+          ><a href="https://github.com/Jaymin2969">GitHub ↗</a
+          ><a href="https://t.me/jayminpatel">Telegram ↗</a>
+        </nav>
+      </section>
+    </main>
+    <script src="atelier.js"></script>
+  </body>
 </html>
