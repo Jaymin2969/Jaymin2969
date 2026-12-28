@@ -1,4 +1,4 @@
-![Jaymin Patel • Senior Full-Stack and Mobile Developer • 7+ years with React Native, React and Node.js](jaymin.svg)
+![Jaymin Patel • Senior Full-Stack and Mobile Developer • 7+ years with React Native, React and Node.js](jaymin.svg?v=portrait)
 
 <p align="center">
   <a href="mailto:pateljaymin2969@gmail.com">Email</a> ·
