@@ -6,259 +6,6 @@ const $ = (s) => document.querySelector(s),
     parent.append(item);
     return item;
   };
-let paused = matchMedia("(prefers-reduced-motion: reduce)").matches,
-  finish = () => {},
-  typing = false;
-function architecture() {
-  const art = $("#art");
-  let s =
-    '<defs><linearGradient id="face" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2446df"/><stop offset="1" stop-color="#6ccfff"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset="1" stop-color="#8babff"/></linearGradient><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b8cae8"/></pattern></defs><rect width="620" height="510" fill="url(#dots)"/>';
-  function path(d, fill, stroke = "#284ecb", extra = "") {
-    s +=
-      '<path d="' +
-      d +
-      '" fill="' +
-      fill +
-      '" stroke="' +
-      stroke +
-      '" ' +
-      extra +
-      "/>";
-  }
-  function block(x, y, w, h, deep = false) {
-    const a = w * 0.46;
-    path(
-      "M" +
-        x +
-        " " +
-        y +
-        "l" +
-        w +
-        " " +
-        a +
-        "v" +
-        -h +
-        "l-" +
-        w +
-        " -" +
-        a +
-        "Z",
-      deep ? "#102f9e" : "#638afa",
-    );
-    path(
-      "M" +
-        x +
-        " " +
-        y +
-        "l-" +
-        w +
-        " " +
-        a +
-        "v" +
-        -h +
-        "l" +
-        w +
-        " -" +
-        a +
-        "Z",
-      deep ? "#3a5dff" : "#accbff",
-    );
-    path(
-      "M" +
-        (x - w) +
-        " " +
-        (y + a) +
-        "l" +
-        w +
-        " " +
-        a +
-        "v" +
-        -h +
-        "l-" +
-        w +
-        " -" +
-        a +
-        "Z",
-      deep ? "#1d3cd4" : "#82aaff",
-    );
-    path(
-      "M" +
-        (x + w) +
-        " " +
-        (y + a) +
-        "l-" +
-        w +
-        " " +
-        a +
-        "v" +
-        -h +
-        "l" +
-        w +
-        " -" +
-        a +
-        "Z",
-      deep ? "#112675" : "#4567de",
-    );
-    path(
-      "M" +
-        x +
-        " " +
-        (y - h) +
-        "l" +
-        w +
-        " " +
-        a +
-        " -" +
-        w +
-        " " +
-        a +
-        " -" +
-        w +
-        " -" +
-        a +
-        "Z",
-      deep ? "url(#face)" : "url(#glass)",
-      "#fff",
-    );
-  }
-  function label(x, y, text) {
-    s +=
-      '<text x="' +
-      x +
-      '" y="' +
-      y +
-      '" font-family="monospace" font-size="15" fill="#183269">' +
-      text +
-      "</text>";
-  }
-  for (let x of [132, 305, 478])
-    path(
-      "M" + x + " 142v240",
-      "none",
-      "#456bef",
-      'class="flow" stroke-dasharray="6 7"',
-    );
-  for (let k = 0; k < 3; k++) {
-    let y = 389 - k * 123;
-    s += '<g class="layer ' + ["bottom", "middle", "top"][k] + '">';
-    block(305, y - 90, 196, 14, k === 0);
-    for (let i = 0; i <= 8; i++) {
-      let x = 109 + 24.5 * i,
-        v = y - 14 + 11.27 * i;
-      path(
-        "M" + x + " " + v + "l196 -90M" + (610 - x) + " " + v + "l-196 -90",
-        "none",
-        "#fff",
-        'opacity=".55"',
-      );
-    }
-    if (k === 0) {
-      for (let i = 0; i < 6; i++)
-        for (let j = 0; j < 6; j++)
-          block(
-            305 + (i - j) * 28,
-            y - 91 + (i + j) * 12.9,
-            24,
-            12 + ((i * 7 + j * 3) % 5) * 7,
-            (i + j) % 3 !== 0,
-          );
-      path("M422 422h86l18 19h70", "none");
-      label(501, 460, "01  DATA");
-    }
-    if (k === 1) {
-      const nodes = [
-        [171, 246],
-        [229, 219],
-        [286, 193],
-        [228, 273],
-        [301, 239],
-        [368, 209],
-        [294, 304],
-        [368, 270],
-        [433, 236],
-      ];
-      for (let [i, j] of [
-        [0, 3],
-        [1, 3],
-        [1, 4],
-        [2, 4],
-        [2, 5],
-        [3, 6],
-        [3, 7],
-        [4, 6],
-        [4, 7],
-        [4, 8],
-        [5, 8],
-      ]) {
-        let d = "M" + nodes[i].join(" ") + "L" + nodes[j].join(" ");
-        path(d, "none", "#2447d9", 'stroke-width="2"');
-        path(
-          d,
-          "none",
-          "white",
-          'class="flow" stroke-width="2" stroke-dasharray="4 9"',
-        );
-      }
-      nodes.forEach(([x, v], i) =>
-        block(x, v - 5, 15, i === 4 ? 24 : 12, true),
-      );
-      path("M182 266H110l-28 30H14", "none");
-      label(12, 319, "02  MODEL");
-    }
-    if (k === 2) {
-      for (let j = 0; j < 6; j++)
-        block(205 + j * 37, 160 - j * 9, 21, [20, 38, 30, 62, 53, 88][j], true);
-      path(
-        "M240 191l46 -33 44 4 45 -38 56 -27",
-        "none",
-        "#1631b2",
-        'stroke-width="3"',
-      );
-      path("M430 97h55l24 -26h86", "none");
-      label(497, 61, "03  PLAN");
-    }
-    s += "</g>";
-  }
-  art.innerHTML = s;
-}
-architecture();
-let starterTimer;
-function starter() {
-  clearInterval(starterTimer);
-  let prompts = [
-      "What are you trying to build?",
-      "Looking for someone to join your team?",
-      "How does Stockroom predict demand?",
-    ],
-    i = 0,
-    n = 0;
-  const el = $("#starter");
-  el.textContent = prompts[0];
-  if (paused) return;
-  starterTimer = setInterval(() => {
-    n++;
-    if (n > prompts[i].length + 65) {
-      n = 0;
-      i = (i + 1) % prompts.length;
-    }
-    el.textContent = prompts[i].slice(0, n);
-  }, 40);
-}
-function motion() {
-  document.documentElement.classList.toggle("paused", paused);
-  $("#motion").textContent = paused ? "▶" : "Ⅱ";
-  $("#motion").setAttribute(
-    "aria-label",
-    paused ? "Play animations" : "Pause animations",
-  );
-  if (paused) finish();
-  starter();
-}
-$("#motion").onclick = () => {
-  paused = !paused;
-  motion();
-};
-motion();
 const cases = [
   [
     "A café owner needs to know what to order and what will run out before delivery. Stockroom compares forecasts, simulates a budget and prepares a draft for review. The same planning engine powers a browser app and four read-only MCP tools.",
@@ -328,7 +75,7 @@ function select(i) {
   active = i;
   const p = projects[i];
   $("#focus").textContent = p.focus;
-  $("h3").textContent = p.name;
+  $("#study h3").textContent = p.name;
   $("#story").textContent = cases[i][0];
   Array.from($("#tabs").children).forEach((b, j) =>
     b.setAttribute("aria-pressed", i === j),
@@ -352,14 +99,6 @@ function select(i) {
   });
   $("#steps button").click();
 }
-$("#copy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText("pateljaymin2969@gmail.com");
-    $("#copy").textContent = "Copied";
-  } catch {
-    $("#copy").textContent = "Select the email address to copy";
-  }
-};
 function init(data) {
   projects = data.ai_projects;
   projects.forEach(
@@ -372,14 +111,6 @@ function init(data) {
   select(0);
 }
 init({
-  name: "Jaymin Patel",
-  headline: "Applied AI Developer | Senior Full-Stack & Mobile Developer",
-  experience: { years_minimum: 7, area: "Web and mobile development" },
-  contact: {
-    email: "pateljaymin2969@gmail.com",
-    linkedin: "https://linkedin.com/in/jayminpatel",
-    github: "https://github.com/Jaymin2969",
-  },
   ai_projects: [
     {
       name: "Stockroom Agent",
@@ -442,16 +173,7 @@ init({
         "https://github.com/Jaymin2969/datepe-photo-analyzer/blob/HEAD/public/vision.js",
     },
   ],
-  engineering_skills: {
-    languages: ["JavaScript", "TypeScript", "PHP"],
-    web_and_mobile: ["React", "Next.js", "React Native"],
-    backend: ["Node.js", "Express", "GraphQL", "Firebase"],
-    databases: ["PostgreSQL", "MySQL", "MongoDB"],
-    streaming: ["Android TV", "Apple TV", "HLS", "DASH", "DRM"],
-  },
 });
-
-// Resolve project references before generation. No model-generated URLs or executable markup.
 const tags = [
   /stock\s?room|inventory|purchase|forecast|sales|demand|stockout|restock|wholesale|mcp|budget|order|retail|café|cafe/i,
   /issue\s?echo|duplicate|bug|semantic|mini\s?lm|retrieval|keyword|embedding|tf.idf|search/i,
@@ -764,7 +486,7 @@ function reset() {
   topic = -1;
 
   input.value = "";
-  $(".direct a").href = "mailto:pateljaymin2969@gmail.com";
+  $(".direct a").href = "mailto:jayminPatel4998@gmail.com";
   $(".direct a").textContent = "Email Jaymin ↗";
 
   welcome();
@@ -792,7 +514,7 @@ async function ask(raw) {
   if (/hire|hiring|role|job opening|brief|project idea/i.test(raw)) {
     const a = $(".direct a");
     a.href =
-      "mailto:pateljaymin2969@gmail.com?subject=Portfolio%20enquiry&body=" +
+      "mailto:jayminPatel4998@gmail.com?subject=Portfolio%20enquiry&body=" +
       encodeURIComponent(
         "Hi Jaymin,\n\n" + raw + "\n\nCould we discuss next steps?",
       );

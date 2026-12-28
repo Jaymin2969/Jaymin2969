@@ -1,14 +1,15 @@
 {
   "name": "Jaymin Patel",
-  "headline": "Applied AI Developer | Senior Full-Stack & Mobile Developer",
+  "headline": "AI Engineer & Full Stack Developer",
   "experience": {
     "years_minimum": 7,
     "area": "Web and mobile development"
   },
   "contact": {
-    "email": "pateljaymin2969@gmail.com",
+    "email": "jayminPatel4998@gmail.com",
     "linkedin": "https://linkedin.com/in/jayminpatel",
-    "github": "https://github.com/Jaymin2969"
+    "github": "https://github.com/Jaymin2969",
+    "phone": "+91 75750 69128"
   },
   "ai_projects": [
     {
@@ -97,5 +98,183 @@
       "DASH",
       "DRM"
     ]
-  }
+  },
+  "roles": [
+    [
+      "Nov 2025 – Jun 2026",
+      "Expansion JS Pvt. Ltd.",
+      "AI Engineer & Full Stack Developer",
+      "Built web and mobile modules and designed human-reviewed AI workflows with structured outputs, tool calls and API orchestration. Shipped with AWS, Azure, Docker and CI/CD."
+    ],
+    [
+      "May 2024 – Apr 2025",
+      "Diversity Solution",
+      "Senior Software Developer · AI & Mobile",
+      "Delivered mobile and web features, reusable components and API integrations. Worked with Azure SQL, Blob Storage and Jenkins builds."
+    ],
+    [
+      "Feb 2022 – Mar 2024",
+      "Dean Info Tech",
+      "React & React Native Developer",
+      "Built wellness and subscription features, content navigation and Firebase integrations across web and mobile releases."
+    ],
+    [
+      "Sep 2020 – Jan 2022",
+      "Ciphernutz",
+      "React & React Native Team Leader",
+      "Led frontend delivery, planned tasks, reviewed code and coordinated Jenkins and Docker checks before release."
+    ],
+    [
+      "May – Sep 2020",
+      "Jack Solutions",
+      "React & React Native Developer",
+      "Built reusable screens, responsive web interfaces and API-connected navigation. Resolved build issues."
+    ],
+    [
+      "Mar – Sep 2019",
+      "PopWay",
+      "Android & React Developer",
+      "Developed Android and React modules, implemented interfaces, handled data and supported testing."
+    ],
+    [
+      "Apr – Jun 2018",
+      "Bcub Solution",
+      "Web Developer",
+      "My first web development role."
+    ]
+  ],
+  "delivery": [
+    [
+      "AI & cloud",
+      "AI Agent & IoT Services",
+      "Connected devices and APIs through Node.js and Python services. Validated tool inputs, processed messages and packaged services with Docker.",
+      "Azure Functions · Event Hubs · Service Bus · AWS"
+    ],
+    [
+      "AI & cloud",
+      "Azure Data Integration",
+      "Collaborated on ETL and ELT architecture for scheduled data movement and reporting. Explored how cloud data sources connect to analytics pipelines.",
+      "Data Factory · Data Lake · Synapse · Databricks · Power BI"
+    ],
+    [
+      "Web",
+      "Swear",
+      "Built client and admin flows for content authenticity, media uploads and moderation on a blockchain-backed social platform. Used Claude and Codex for debugging and review preparation.",
+      "Next.js · Redux · Spring Boot · Hibernate · Azure"
+    ],
+    [
+      "Web",
+      "MyDigiRecords",
+      "Helped families manage health records, medication reminders and emergency access. Used Gemini and Claude to draft tests and validate forms.",
+      "React · Next.js · TypeScript · S3 · Blob Storage · Key Vault"
+    ],
+    [
+      "Web",
+      "Sotira",
+      "Built responsive inventory and lead-capture flows for businesses distributing overstock. Prepared releases and checked deployment quality.",
+      "React · Next.js · Azure App Service · AWS · Docker"
+    ],
+    [
+      "Web",
+      "HelperPlace",
+      "Built job posting, candidate discovery and profile flows that connect employers with domestic helpers and drivers.",
+      "React · Redux"
+    ],
+    [
+      "Web",
+      "Wagoria",
+      "Worked on pet wellness guidance, behavior insights, safety and lost-pet protection.",
+      "React · Next.js"
+    ],
+    [
+      "Mobile",
+      "Monkify",
+      "Built meditation, sleep, audio playback, courses and encrypted journaling features. Supported cross-platform releases and debugging.",
+      "React Native · Redux · Firebase · Jenkins"
+    ],
+    [
+      "Mobile",
+      "E-Swar",
+      "Led mobile implementation for Indian classical music practice, ear training, premium lessons and in-app purchases.",
+      "React Native · In-app purchases"
+    ],
+    [
+      "Mobile",
+      "Quara Finance",
+      "Built loan tracking, installment schedules and reminders so borrowers could see upcoming obligations.",
+      "React Native · Node.js · MongoDB"
+    ],
+    [
+      "Earlier",
+      "Curehat",
+      "A remote health app for keeping track of personal health.",
+      "Healthcare"
+    ],
+    [
+      "Earlier",
+      "Restaurant reservations",
+      "A web experience for booking restaurants by available amenities and facilities.",
+      "Web"
+    ],
+    [
+      "Earlier",
+      "Pakke Delivery",
+      "An app for drivers to manage parcel pickups and deliveries.",
+      "Logistics · Mobile"
+    ],
+    [
+      "Earlier",
+      "Homeney",
+      "A two-sided cleaning service app connecting customers with taskers.",
+      "Marketplace · Mobile"
+    ],
+    [
+      "Earlier",
+      "Tagg",
+      "Worked as a senior React and React Native developer on an app that brings social profiles together.",
+      "React · React Native"
+    ],
+    [
+      "Earlier",
+      "HAT · Arootah",
+      "A task management tool that links tasks to assigned mentors.",
+      "Web · Productivity"
+    ],
+    [
+      "Public code",
+      "Expense Tracker",
+      "Enter expenses and view totals on mobile.",
+      "Expo · React Native · React Navigation",
+      "Expense-Tracker"
+    ],
+    [
+      "Public code",
+      "Dynamic Job Board",
+      "Search job titles and skills, filter openings and inspect the role in a sliding panel.",
+      "Next.js · TypeScript · Framer Motion",
+      "Dynamic-Job-Board"
+    ],
+    [
+      "Public code",
+      "Natureland Spa",
+      "Manage spa appointments, bookings and rooms.",
+      "Scheduling · Operations",
+      "spa-booking-system"
+    ]
+  ],
+  "skills": {
+    "Applied AI": "Agent orchestration, tool calling, structured outputs, prompt engineering, RAG concepts, human review, IoT integrations, Claude, OpenAI Codex, Gemini, Antigravity",
+    "Web & mobile": "React, Next.js, React Native, Angular, Flutter, Ionic, Redux, TypeScript, JavaScript, HTML, CSS, Bootstrap, Android, Android TV, Apple TV, HLS, DASH, DRM",
+    "Backend & storage": "Node.js, Python, Java, Spring Boot, PHP, Express, GraphQL, Hibernate, PostgreSQL, MySQL, MongoDB, Firebase, Azure SQL, Cosmos DB",
+    "Cloud & data": "AWS S3, Azure App Service, Functions, Blob Storage, Key Vault, API Management, Service Bus, Event Hubs, Data Factory, Data Lake, Synapse, Databricks",
+    "Delivery": "Docker, AKS, Git, Bitbucket, Jenkins, YAML pipelines, CI/CD, code review, release planning",
+    "Earlier tools": "WordPress, CodeIgniter, Ajax, SEO, Photoshop"
+  },
+  "education": "B.Tech in Computer Science Engineering, GIDC (GTU), 2016–2020, CGPA 8.4",
+  "languages": [
+    "English",
+    "Hindi",
+    "Gujarati",
+    "French"
+  ]
 }

@@ -1,7 +1,7 @@
 [![Jaymin Patel · Applied AI and software architecture · Talk to my portfolio guide](welcome.svg)](https://jaymin2969.github.io/Jaymin2969/#ask)
 
 <p align="center">
-<a href="https://jaymin2969.github.io/Jaymin2969/#work"><img src="tour.svg" alt="Explore architecture" width="24%"></a><a href="mailto:pateljaymin2969@gmail.com"><img src="email.svg" alt="Email Jaymin" width="24%"></a><a href="https://linkedin.com/in/jayminpatel"><img src="network.svg" alt="LinkedIn" width="24%"></a><a href="https://t.me/jayminpatel"><img src="message.svg" alt="Telegram" width="24%"></a></p>
+<a href="https://jaymin2969.github.io/Jaymin2969/#work"><img src="tour.svg" alt="Explore architecture" width="24%"></a><a href="mailto:jayminPatel4998@gmail.com"><img src="email.svg" alt="Email Jaymin" width="24%"></a><a href="https://linkedin.com/in/jayminpatel"><img src="network.svg" alt="LinkedIn" width="24%"></a><a href="https://t.me/jayminpatel"><img src="message.svg" alt="Telegram" width="24%"></a></p>
 
 [![Stockroom Agent — inventory forecasting and MCP tools. Open planner](forecast.svg)](https://jaymin2969.github.io/stockroom-agent/)
 
@@ -46,6 +46,6 @@ I work across React, React Native, Next.js and TypeScript interfaces, Node.js an
 
 [Dynamic Job Board](https://github.com/Jaymin2969/Dynamic-Job-Board) · [Expense Tracker](https://github.com/Jaymin2969/Expense-Tracker) · [Spa Booking System](https://github.com/Jaymin2969/spa-booking-system) · [Profile JSON](profile.json)
 
-**Have a role or a technical question?** [Email me directly](mailto:pateljaymin2969@gmail.com) or [message me on Telegram](https://t.me/jayminpatel).
+**Have a role or a technical question?** [Email me directly](mailto:jayminPatel4998@gmail.com) or [message me on Telegram](https://t.me/jayminpatel).
 
 </details>

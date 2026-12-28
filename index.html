@@ -2,140 +2,203 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Jaymin Patel — Applied AI & Software Architecture</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jaymin Patel — AI Engineer & Full Stack Developer</title>
     <meta
       name="description"
-      content="Explore Jaymin Patel’s applied AI projects, architecture decisions and work across mobile, web and streaming."
+      content="Explore Jaymin Patel’s AI agents, full-stack and mobile projects, engineering experience and interactive voice guide."
     />
+    <meta name="theme-color" content="#f8f5ef" />
+    <link rel="icon" href="jp-photo.jpg" />
     <link rel="stylesheet" href="atelier.css" />
     <link rel="stylesheet" href="talk.css" />
+    <link rel="stylesheet" href="studio.css" />
   </head>
-  <body id="intro">
-    <header>
-      <a class="brand" href="#intro"
-        ><img src="jp-photo.jpg" alt="" />Jaymin Patel</a
-      >
-      <nav>
-        <a href="#work">Work</a
-        ><a href="https://github.com/Jaymin2969">GitHub ↗</a
-        ><button data-chat>Ask the guide</button
-        ><a class="primary" href="#contact">Contact me ↗</a>
-      </nav>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="bio">
-          <div class="eyebrow">
-            <i></i> Applied AI &amp; software architecture
-          </div>
-          <h1>Jaymin <em>Patel</em></h1>
-          <p class="lead">
-            I build AI tools for the decisions people make every day.
-          </p>
-          <p>
-            7+ years developing web, mobile and streaming products. My latest
-            project helps retailers decide what to reorder before stock runs
-            out.
-          </p>
-          <div class="actions">
-            <a class="primary" href="#work">Explore my work ↓</a
-            ><a
-              class="plain"
-              href="https://jaymin2969.github.io/stockroom-agent/"
-              >Try Stockroom ↗</a
-            >
-          </div>
+  <body>
+    <a class="skip" href="#about">Skip intro</a>
+    <div class="bar">
+      <a class="brand" href="#intro">Jaymin<span>.</span></a>
+      <div class="menu">
+        <a href="#about">About</a><a href="#work">AI lab</a
+        ><a href="#projects">Work</a><a href="#journey">Journey</a
+        ><a href="#hello">Contact</a>
+      </div>
+      <a class="resume" href="Jaymin-Patel.pdf" target="_blank" rel="noopener"
+        >Résumé ↗</a
+      ><button id="hamb" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+    <div id="intro">
+      <div class="pin">
+        <img class="still" alt="" src="jp-photo.jpg" /><canvas
+          id="stage"
+          aria-label="A 3D portrait of Jaymin typing on a laptop"
+        ></canvas>
+        <div class="left lead">
+          <small>Portfolio &nbsp;/&nbsp; 2026</small>
+          <h1>Jaymin<br /><em>Patel.</em></h1>
         </div>
-        <figure>
-          <svg
-            id="art"
-            viewBox="0 0 620 510"
-            role="img"
-            aria-label="Animated exploded view of Stockroom’s data, forecasting and purchasing layers"
-          ></svg>
-          <figcaption>
-            <a href="#work">Fig. 01 &nbsp; / &nbsp; Stockroom Agent</a
-            ><button id="motion" aria-label="Pause animations">Ⅱ</button>
-          </figcaption>
-        </figure>
-      </section>
-      <section class="prompt">
-        <div class="promptHead">
+        <div class="right lead">
+          <div>
+            AI Engineer<br /><em>&amp; Full Stack<br />Developer</em>
+          </div>
+          <p>7+ years in web and mobile. Building AI tools from India.</p>
+          <a href="#work">Explore my work ↘</a>
+        </div>
+        <div class="ink lead">
+          at my desk<svg viewBox="0 0 110 65">
+            <path
+              d="M100 4Q82 56 11 54L28 41M11 54L32 62"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.7"
+            />
+          </svg>
+        </div>
+        <div class="veil"></div>
+        <a class="enter" href="#about">Scroll to enter <span>↓</span></a
+        ><button id="motion" aria-label="Pause animation">Ⅱ</button>
+      </div>
+    </div>
+    <button class="talk" data-chat>
+      <span class="pulse" aria-hidden="true"
+        ><u></u><u></u><u></u><u></u><u></u></span
+      >Talk to my AI
+    </button>
+    <dialog aria-labelledby="guideTitle">
+      <section class="guide">
+        <div class="chathead">
           <b class="wave"><u></u><u></u><u></u><u></u><u></u></b>
           <div>
-            <strong>Talk to my portfolio guide</strong>
-            <div id="starter">What would you like to know?</div>
+            <strong id="guideTitle">Jaymin’s portfolio guide</strong
+            ><small id="mode"
+              >Recent chat goes to Cloudflare AI · Answers may be
+              inaccurate</small
+            >
           </div>
+          <button id="reset">Restart</button
+          ><button id="close" aria-label="Close conversation">×</button>
         </div>
-        <div class="shortcuts">
-          <button data-chat>Talk or type</button
-          ><button data-question="I’m hiring">I’m hiring</button
-          ><button data-question="Show me an AI project">AI projects</button
-          ><button class="round" data-chat aria-label="Open conversation">
-            ↗
+        <div id="dialogue" role="log" aria-live="polite"></div>
+        <div class="chips"></div>
+        <div class="session">
+          <button id="call" aria-pressed="false">Start voice chat</button
+          ><button id="cancel" hidden>Stop answer</button>
+        </div>
+        <div class="voicebar">
+          <span id="voiceStatus" role="status"></span
+          ><button type="button" id="speaker" aria-pressed="false">
+            Spoken replies off
           </button>
         </div>
+        <form>
+          <input
+            aria-label="Message the portfolio guide"
+            placeholder="Ask about Jaymin…"
+            maxlength="400"
+            required
+            autocomplete="off"
+          /><button
+            type="button"
+            class="mic"
+            aria-label="Start microphone"
+            aria-pressed="false"
+            aria-describedby="voiceStatus"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <rect x="9" y="2" width="6" height="13" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6" />
+            </svg></button
+          ><button aria-label="Send message">↑</button>
+        </form>
+        <div class="direct">
+          Talk to Jaymin directly
+          <a href="mailto:jayminPatel4998@gmail.com">Email Jaymin ↗</a>
+        </div>
       </section>
-      <dialog aria-labelledby="guideTitle">
-        <section class="guide">
-          <div class="chathead">
-            <b class="wave"><u></u><u></u><u></u><u></u><u></u></b>
-            <div>
-              <strong id="guideTitle">Jaymin’s portfolio guide</strong
-              ><small id="mode">Recent chat goes to Cloudflare AI · Answers may be inaccurate</small>
-            </div>
-            <button id="reset">Restart</button
-            ><button id="close" aria-label="Close conversation">×</button>
-          </div>
-          <div id="dialogue" role="log" aria-live="polite"></div>
-          <div class="chips"></div>
-          <div class="session">
-            <button id="call" aria-pressed="false">Start voice chat</button
-            ><button id="cancel" hidden>Stop answer</button>
-          </div>
-          <div class="voicebar">
-            <span id="voiceStatus" role="status"></span
-            ><button type="button" id="speaker" aria-pressed="false">
-              Spoken replies off
+    </dialog>
+    <div id="about" class="dark">
+      <div class="wrap">
+        <small>01 &nbsp; / &nbsp; About me</small>
+        <div class="aboutgrid">
+          <div>
+            <h2>I build tools for <em id="typed">real decisions.</em></h2>
+            <p>
+              Which products will run out this week? Is this a new bug or a
+              duplicate? I build AI tools that help people answer questions like
+              these and check the reasoning themselves.
+            </p>
+            <p>
+              My work spans mobile apps, full-stack platforms and AI services.
+              I’ve led frontend delivery, built workflows for health and
+              finance, and connected devices to cloud APIs.
+            </p>
+            <button data-question="What has Jaymin led?" class="action">
+              Ask about my experience ↗
             </button>
           </div>
-          <form>
-            <input
-              aria-label="Message the portfolio guide"
-              placeholder="Ask about Jaymin…"
-              maxlength="400"
-              required
-              autocomplete="off"
-            /><button
-              type="button"
-              class="mic"
-              aria-label="Start microphone"
-              aria-pressed="false"
-              aria-describedby="voiceStatus"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <rect x="9" y="2" width="6" height="13" rx="3" />
-                <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6" />
-              </svg></button
-            ><button aria-label="Send message">↑</button>
-          </form>
-          <div class="direct">
-            Talk to Jaymin directly
-            <a href="mailto:pateljaymin2969@gmail.com">Email Jaymin ↗</a>
-          </div>
-        </section>
-      </dialog>
+          <figure class="portrait">
+            <img src="jp-photo.jpg" alt="Jaymin Patel" />
+            <figcaption>Jaymin Patel · India</figcaption>
+          </figure>
+        </div>
+        <div class="skills">
+          <article>
+            <strong>Applied AI</strong>
+            <p>
+              Agent orchestration, tool calling, structured outputs, prompt
+              engineering, RAG concepts, human review, IoT integrations, Claude,
+              OpenAI Codex, Gemini, Antigravity
+            </p>
+          </article>
+          <article>
+            <strong>Web & mobile</strong>
+            <p>
+              React, Next.js, React Native, Angular, Flutter, Ionic, Redux,
+              TypeScript, JavaScript, HTML, CSS, Bootstrap, Android, Android TV,
+              Apple TV, HLS, DASH, DRM
+            </p>
+          </article>
+          <article>
+            <strong>Backend & storage</strong>
+            <p>
+              Node.js, Python, Java, Spring Boot, PHP, Express, GraphQL,
+              Hibernate, PostgreSQL, MySQL, MongoDB, Firebase, Azure SQL, Cosmos
+              DB
+            </p>
+          </article>
+          <article>
+            <strong>Cloud & data</strong>
+            <p>
+              AWS S3, Azure App Service, Functions, Blob Storage, Key Vault, API
+              Management, Service Bus, Event Hubs, Data Factory, Data Lake,
+              Synapse, Databricks
+            </p>
+          </article>
+          <article>
+            <strong>Delivery</strong>
+            <p>
+              Docker, AKS, Git, Bitbucket, Jenkins, YAML pipelines, CI/CD, code
+              review, release planning
+            </p>
+          </article>
+          <article>
+            <strong>Earlier tools</strong>
+            <p>WordPress, CodeIgniter, Ajax, SEO, Photoshop</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
       <section id="work">
-        <div class="eyebrow">01 &nbsp; / &nbsp; ARCHITECTURE CASE STUDIES</div>
-        <h2>Selected <em>work.</em></h2>
+        <small>02 &nbsp; / &nbsp; AI lab</small>
+        <h2>Inside the <em>models.</em></h2>
         <div id="tabs"></div>
         <div id="study">
           <div>
@@ -151,20 +214,368 @@
           </div>
         </div>
       </section>
-      <section id="contact">
-        <div class="eyebrow">02 &nbsp; / &nbsp; DIRECT CONTACT</div>
-        <h2>Talk to <em>Jaymin.</em></h2>
-        <a href="mailto:pateljaymin2969@gmail.com"
-          >pateljaymin2969@gmail.com ↗</a
-        >
-        <button id="copy">Copy email</button>
-        <nav>
-          <a href="https://linkedin.com/in/jayminpatel">LinkedIn ↗</a
-          ><a href="https://github.com/Jaymin2969">GitHub ↗</a
-          ><a href="https://t.me/jayminpatel">Telegram ↗</a>
-        </nav>
+
+      <section id="projects">
+        <small>03 &nbsp; / &nbsp; Project index</small>
+        <h2>Selected <em>work.</em></h2>
+        <div class="filters">
+          <button aria-pressed="true">All</button><button>AI &amp; cloud</button
+          ><button>Web</button><button>Mobile</button><button>Earlier</button
+          ><button>Public code</button>
+        </div>
+        <div class="rows">
+          <details data-cat="AI & cloud">
+            <summary>
+              <small>01</small><strong>AI Agent & IoT Services</strong
+              ><span>AI & cloud</span>
+            </summary>
+            <div>
+              <p>
+                Connected devices and APIs through Node.js and Python services.
+                Validated tool inputs, processed messages and packaged services
+                with Docker.
+              </p>
+              <b>Azure Functions · Event Hubs · Service Bus · AWS</b>
+            </div>
+          </details>
+          <details data-cat="AI & cloud">
+            <summary>
+              <small>02</small><strong>Azure Data Integration</strong
+              ><span>AI & cloud</span>
+            </summary>
+            <div>
+              <p>
+                Collaborated on ETL and ELT architecture for scheduled data
+                movement and reporting. Explored how cloud data sources connect
+                to analytics pipelines.
+              </p>
+              <b>Data Factory · Data Lake · Synapse · Databricks · Power BI</b>
+            </div>
+          </details>
+          <details data-cat="Web">
+            <summary>
+              <small>03</small><strong>Swear</strong><span>Web</span>
+            </summary>
+            <div>
+              <p>
+                Built client and admin flows for content authenticity, media
+                uploads and moderation on a blockchain-backed social platform.
+                Used Claude and Codex for debugging and review preparation.
+              </p>
+              <b>Next.js · Redux · Spring Boot · Hibernate · Azure</b>
+            </div>
+          </details>
+          <details data-cat="Web">
+            <summary>
+              <small>04</small><strong>MyDigiRecords</strong><span>Web</span>
+            </summary>
+            <div>
+              <p>
+                Helped families manage health records, medication reminders and
+                emergency access. Used Gemini and Claude to draft tests and
+                validate forms.
+              </p>
+              <b
+                >React · Next.js · TypeScript · S3 · Blob Storage · Key Vault</b
+              >
+            </div>
+          </details>
+          <details data-cat="Web">
+            <summary>
+              <small>05</small><strong>Sotira</strong><span>Web</span>
+            </summary>
+            <div>
+              <p>
+                Built responsive inventory and lead-capture flows for businesses
+                distributing overstock. Prepared releases and checked deployment
+                quality.
+              </p>
+              <b>React · Next.js · Azure App Service · AWS · Docker</b>
+            </div>
+          </details>
+          <details data-cat="Web">
+            <summary>
+              <small>06</small><strong>HelperPlace</strong><span>Web</span>
+            </summary>
+            <div>
+              <p>
+                Built job posting, candidate discovery and profile flows that
+                connect employers with domestic helpers and drivers.
+              </p>
+              <b>React · Redux</b>
+            </div>
+          </details>
+          <details data-cat="Web">
+            <summary>
+              <small>07</small><strong>Wagoria</strong><span>Web</span>
+            </summary>
+            <div>
+              <p>
+                Worked on pet wellness guidance, behavior insights, safety and
+                lost-pet protection.
+              </p>
+              <b>React · Next.js</b>
+            </div>
+          </details>
+          <details data-cat="Mobile">
+            <summary>
+              <small>08</small><strong>Monkify</strong><span>Mobile</span>
+            </summary>
+            <div>
+              <p>
+                Built meditation, sleep, audio playback, courses and encrypted
+                journaling features. Supported cross-platform releases and
+                debugging.
+              </p>
+              <b>React Native · Redux · Firebase · Jenkins</b>
+            </div>
+          </details>
+          <details data-cat="Mobile">
+            <summary>
+              <small>09</small><strong>E-Swar</strong><span>Mobile</span>
+            </summary>
+            <div>
+              <p>
+                Led mobile implementation for Indian classical music practice,
+                ear training, premium lessons and in-app purchases.
+              </p>
+              <b>React Native · In-app purchases</b>
+            </div>
+          </details>
+          <details data-cat="Mobile">
+            <summary>
+              <small>10</small><strong>Quara Finance</strong><span>Mobile</span>
+            </summary>
+            <div>
+              <p>
+                Built loan tracking, installment schedules and reminders so
+                borrowers could see upcoming obligations.
+              </p>
+              <b>React Native · Node.js · MongoDB</b>
+            </div>
+          </details>
+          <details data-cat="Earlier">
+            <summary>
+              <small>11</small><strong>Curehat</strong><span>Earlier</span>
+            </summary>
+            <div>
+              <p>A remote health app for keeping track of personal health.</p>
+              <b>Healthcare</b>
+            </div>
+          </details>
+          <details data-cat="Earlier">
+            <summary>
+              <small>12</small><strong>Restaurant reservations</strong
+              ><span>Earlier</span>
+            </summary>
+            <div>
+              <p>
+                A web experience for booking restaurants by available amenities
+                and facilities.
+              </p>
+              <b>Web</b>
+            </div>
+          </details>
+          <details data-cat="Earlier">
+            <summary>
+              <small>13</small><strong>Pakke Delivery</strong
+              ><span>Earlier</span>
+            </summary>
+            <div>
+              <p>An app for drivers to manage parcel pickups and deliveries.</p>
+              <b>Logistics · Mobile</b>
+            </div>
+          </details>
+          <details data-cat="Earlier">
+            <summary>
+              <small>14</small><strong>Homeney</strong><span>Earlier</span>
+            </summary>
+            <div>
+              <p>
+                A two-sided cleaning service app connecting customers with
+                taskers.
+              </p>
+              <b>Marketplace · Mobile</b>
+            </div>
+          </details>
+          <details data-cat="Earlier">
+            <summary>
+              <small>15</small><strong>Tagg</strong><span>Earlier</span>
+            </summary>
+            <div>
+              <p>
+                Worked as a senior React and React Native developer on an app
+                that brings social profiles together.
+              </p>
+              <b>React · React Native</b>
+            </div>
+          </details>
+          <details data-cat="Earlier">
+            <summary>
+              <small>16</small><strong>HAT · Arootah</strong
+              ><span>Earlier</span>
+            </summary>
+            <div>
+              <p>
+                A task management tool that links tasks to assigned mentors.
+              </p>
+              <b>Web · Productivity</b>
+            </div>
+          </details>
+          <details data-cat="Public code">
+            <summary>
+              <small>17</small><strong>Expense Tracker</strong
+              ><span>Public code</span>
+            </summary>
+            <div>
+              <p>Enter expenses and view totals on mobile.</p>
+              <b>Expo · React Native · React Navigation</b
+              ><a href="https://github.com/Jaymin2969/Expense-Tracker"
+                >View repository ↗</a
+              >
+            </div>
+          </details>
+          <details data-cat="Public code">
+            <summary>
+              <small>18</small><strong>Dynamic Job Board</strong
+              ><span>Public code</span>
+            </summary>
+            <div>
+              <p>
+                Search job titles and skills, filter openings and inspect the
+                role in a sliding panel.
+              </p>
+              <b>Next.js · TypeScript · Framer Motion</b
+              ><a href="https://github.com/Jaymin2969/Dynamic-Job-Board"
+                >View repository ↗</a
+              >
+            </div>
+          </details>
+          <details data-cat="Public code">
+            <summary>
+              <small>19</small><strong>Natureland Spa</strong
+              ><span>Public code</span>
+            </summary>
+            <div>
+              <p>Manage spa appointments, bookings and rooms.</p>
+              <b>Scheduling · Operations</b
+              ><a href="https://github.com/Jaymin2969/spa-booking-system"
+                >View repository ↗</a
+              >
+            </div>
+          </details>
+        </div>
       </section>
-    </main>
+      <section id="journey">
+        <small>04 &nbsp; / &nbsp; Experience</small>
+        <h2>My <em>journey.</em></h2>
+        <div class="jobs">
+          <article>
+            <small>Nov 2025 – Jun 2026</small>
+            <div>
+              <strong>Expansion JS Pvt. Ltd.</strong
+              ><b>AI Engineer & Full Stack Developer</b>
+              <p>
+                Built web and mobile modules and designed human-reviewed AI
+                workflows with structured outputs, tool calls and API
+                orchestration. Shipped with AWS, Azure, Docker and CI/CD.
+              </p>
+            </div>
+          </article>
+          <article>
+            <small>May 2024 – Apr 2025</small>
+            <div>
+              <strong>Diversity Solution</strong
+              ><b>Senior Software Developer · AI & Mobile</b>
+              <p>
+                Delivered mobile and web features, reusable components and API
+                integrations. Worked with Azure SQL, Blob Storage and Jenkins
+                builds.
+              </p>
+            </div>
+          </article>
+          <article>
+            <small>Feb 2022 – Mar 2024</small>
+            <div>
+              <strong>Dean Info Tech</strong
+              ><b>React & React Native Developer</b>
+              <p>
+                Built wellness and subscription features, content navigation and
+                Firebase integrations across web and mobile releases.
+              </p>
+            </div>
+          </article>
+          <article>
+            <small>Sep 2020 – Jan 2022</small>
+            <div>
+              <strong>Ciphernutz</strong><b>React & React Native Team Leader</b>
+              <p>
+                Led frontend delivery, planned tasks, reviewed code and
+                coordinated Jenkins and Docker checks before release.
+              </p>
+            </div>
+          </article>
+          <article>
+            <small>May – Sep 2020</small>
+            <div>
+              <strong>Jack Solutions</strong
+              ><b>React & React Native Developer</b>
+              <p>
+                Built reusable screens, responsive web interfaces and
+                API-connected navigation. Resolved build issues.
+              </p>
+            </div>
+          </article>
+          <article>
+            <small>Mar – Sep 2019</small>
+            <div>
+              <strong>PopWay</strong><b>Android & React Developer</b>
+              <p>
+                Developed Android and React modules, implemented interfaces,
+                handled data and supported testing.
+              </p>
+            </div>
+          </article>
+          <article>
+            <small>Apr – Jun 2018</small>
+            <div>
+              <strong>Bcub Solution</strong><b>Web Developer</b>
+              <p>My first web development role.</p>
+            </div>
+          </article>
+        </div>
+        <div class="education">
+          <strong>Education &amp; languages</strong>
+          <p>
+            B.Tech in Computer Science Engineering · GIDC, GTU · 2016–2020 ·
+            CGPA 8.4
+          </p>
+          <p>CBSE · Science, 2016 · Secondary, 2014</p>
+          <p>English · Hindi · Gujarati · French</p>
+          <p>
+            I helped organize a state-level tech festival with 30+ events and
+            competed in more than 20 coding events, winning over five.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div id="hello" class="dark">
+      <div class="wrap">
+        <small>05 &nbsp; / &nbsp; Contact</small>
+        <h2>Let’s <em>talk.</em></h2>
+        <a href="mailto:jayminPatel4998@gmail.com"
+          >jayminPatel4998@gmail.com ↗</a
+        ><a href="tel:+917575069128">+91 75750 69128</a>
+        <div class="social">
+          <a href="https://github.com/Jaymin2969">GitHub ↗</a
+          ><a href="https://linkedin.com/in/jayminpatel">LinkedIn ↗</a
+          ><a href="Jaymin-Patel.pdf">Résumé ↗</a
+          ><a href="#intro">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
     <script src="conversation.js"></script>
+    <script src="studio.js"></script>
+    <script defer src="scene.js"></script>
   </body>
 </html>
