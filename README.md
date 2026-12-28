@@ -1,33 +1,29 @@
-# Jaymin Patel
+![Jaymin Patel • Senior Full-Stack and Mobile Developer • 7+ years with React Native, React and Node.js](jaymin.svg)
 
-**Senior full-stack & mobile developer** · 7+ years building web, mobile and streaming applications.
+<p align="center">
+  <a href="mailto:pateljaymin2969@gmail.com">Email</a> ·
+  <a href="https://linkedin.com/in/jayminpatel">LinkedIn</a> ·
+  <a href="https://t.me/jayminpatel">Telegram</a> ·
+  <a href="https://github.com/Jaymin2969?tab=repositories">All repositories</a>
+</p>
 
-I work across React Native apps, React interfaces and Node.js APIs. My latest projects explore two decisions engineering teams make every day. Has someone reported this bug before? Who should handle this ticket?
+![I build mobile apps, web platforms and streaming TV apps. I’m exploring browser-based AI with React, TypeScript, Node.js, GraphQL, Firebase and PostgreSQL.](conversation.svg)
 
 ## AI projects you can try
 
-Both demos run in your browser. No account or API key required.
+Both tools run in your browser without an account or API key.
 
-### [Issue Echo](https://jaymin2969.github.io/issue-echo/) · Semantic search
+| [![Try Issue Echo](echo.svg)](https://jaymin2969.github.io/issue-echo/) | [![Try Queue Teacher](queue.svg)](https://jaymin2969.github.io/queue-teacher/) |
+| --- | --- |
+| **Issue Echo** compares MiniLM embeddings with keyword search. Try the same bug report in both modes and see which matches move up. | **Queue Teacher** learns from tickets you label. See which words drive a prediction and when the classifier asks for human review. |
+| [Live demo](https://jaymin2969.github.io/issue-echo/) · [Source and tests](https://github.com/Jaymin2969/issue-echo) | [Live demo](https://jaymin2969.github.io/queue-teacher/) · [Source and tests](https://github.com/Jaymin2969/queue-teacher) |
 
-Compare a bug report against a backlog using MiniLM embeddings and a TF-IDF baseline. Try the sample in both modes to see how a password reset issue surfaces even when the wording changes.
+## Web, mobile and streaming
 
-[Try Issue Echo](https://jaymin2969.github.io/issue-echo/) · [Source and tests](https://github.com/Jaymin2969/issue-echo)
-
-### [Queue Teacher](https://jaymin2969.github.io/queue-teacher/) · Explainable classification
-
-Train a ticket router from examples you can edit. Inspect the words behind a suggestion, see when the model defers to a person, and check predictions on held-out examples.
-
-[Try Queue Teacher](https://jaymin2969.github.io/queue-teacher/) · [Source and tests](https://github.com/Jaymin2969/queue-teacher)
-
-## Web and mobile development
-
-- **Interfaces** · React Native, React, Next.js, TypeScript
-- **APIs and data** · Node.js, Express, GraphQL, Firebase, PostgreSQL, MongoDB
-- **Video** · Android TV, Apple TV, HLS, DASH, DRM
+I build interfaces with React Native and Next.js, connect them to Node.js and GraphQL APIs, and work on video playback for Android TV and Apple TV using HLS, DASH and DRM.
 
 [Dynamic Job Board](https://github.com/Jaymin2969/Dynamic-Job-Board) · [Expense Tracker](https://github.com/Jaymin2969/Expense-Tracker) · [Spa Booking System](https://github.com/Jaymin2969/spa-booking-system)
 
-## Get in touch
+![GitHub snapshot through December 28, 2026. 18 public repositories and 41 contributions in the preceding year.](activity.svg)
 
-[Email](mailto:pateljaymin2969@gmail.com) · [LinkedIn](https://linkedin.com/in/jayminpatel) · [Telegram](https://t.me/jayminpatel)
+[View current GitHub activity](https://github.com/Jaymin2969?tab=overview#year-link-2026) · [Get in touch](mailto:pateljaymin2969@gmail.com)
