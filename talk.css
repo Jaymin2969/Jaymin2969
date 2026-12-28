@@ -237,3 +237,8 @@ button:disabled {
 #dialogue {
   scrollbar-width: thin;
 }
+.guide .chips button {flex: 0 0 auto;}
+@media (max-width:500px) and (min-height:650px) {
+ .guide .chips {flex-wrap:wrap;max-height:18dvh;}
+ .guide .chips button {max-width:100%;font-size:12px;white-space:normal;}
+}
