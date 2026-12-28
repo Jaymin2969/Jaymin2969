@@ -672,7 +672,7 @@ function setupVoice() {
         interrupt();
         idleSince = failures = 0;
         if (
-          /^(please )?(stop|cancel|end( the)? (conversation|voice chat|chat|call)|stop listening|goodbye)[.!?]*$/i.test(
+          /^(please )?(stop|cancel|and conversation|(end|stop|finish)( the| this)? (conversation|voice chat|chat|call)|stop listening|good ?bye)[.!?]*$/i.test(
             text,
           )
         )
