@@ -1,0 +1,451 @@
+:root {
+  color-scheme: dark;
+  --m: #8bf5ce;
+  --l: #29373e;
+  --d: #b8c5ca;
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #080e12;
+  color: #f3f5ef;
+  margin: 0;
+  font:
+    16px/1.55 Arial,
+    sans-serif;
+}
+main,
+header {
+  width: min(89%, 1240px);
+  margin: auto;
+}
+header,
+nav,
+.brand,
+.label,
+#tabs,
+.chips,
+#links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+header {
+  justify-content: space-between;
+  height: 86px;
+  border-bottom: 1px solid var(--l);
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button,
+input {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+}
+a:hover,
+button:hover,
+summary:hover,
+span,
+h2 em,
+#contact > a,
+#links a:first-child,
+#motion {
+  color: var(--m);
+}
+.brand {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-size: 21px;
+  gap: 12px;
+}
+.brand img {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+}
+nav,
+#copy {
+  font-size: 14px;
+}
+.contact,
+.chips button,
+#tabs button,
+#links a {
+  border: 1px solid #39464d;
+  border-radius: 40px;
+  padding: 9px 17px;
+}
+#motion {
+  width: 32px;
+  height: 32px;
+}
+.hero {
+  position: relative;
+  padding: clamp(50px, 6vw, 90px) 0 72px;
+  isolation: isolate;
+}
+canvas {
+  position: absolute;
+  width: 59%;
+  right: -5%;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #102b37, transparent 66%);
+}
+.eyebrow,
+.label,
+#focus {
+  font:
+    12px/1.5 Menlo,
+    monospace;
+  letter-spacing: 0.1em;
+  color: var(--m);
+  gap: 11px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+  margin: 23px 0;
+}
+h1 {
+  font-size: clamp(60px, 7.6vw, 110px);
+}
+em {
+  font-family: Georgia, serif;
+  letter-spacing: -0.062em;
+  font-weight: 400;
+}
+h1 em {
+  font-size: 0.79em;
+}
+p {
+  color: var(--d);
+  font-size: 18px;
+  max-width: 515px;
+}
+.hero > p {
+  max-width: min(47%, 510px);
+}
+.guide {
+  margin-top: 40px;
+  width: min(830px, 100%);
+  padding: 23px 26px 17px;
+  background: linear-gradient(115deg, #142027fa, #0b141af5);
+  border: 1px solid #314147;
+  border-radius: 23px;
+  box-shadow: 0 22px 60px #0003;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 19px;
+}
+.wave u {
+  width: 3px;
+  height: 8px;
+  background: var(--m);
+  border-radius: 5px;
+  animation: sound 0.65s infinite alternate;
+}
+.wave u:nth-child(even) {
+  height: 14px;
+  animation-delay: -0.45s;
+}
+.wave u:nth-child(3) {
+  height: 19px;
+  animation-delay: -0.25s;
+}
+@keyframes sound {
+  to {
+    transform: scaleY(0.3);
+  }
+}
+small {
+  margin-left: auto;
+  font: 13px system-ui;
+  letter-spacing: 0;
+  color: #acbbc1;
+}
+#dialogue {
+  margin: 17px 0;
+  max-height: 320px;
+  overflow: auto;
+}
+.answer {
+  font-size: 19px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.typing:after {
+  content: "▍";
+  color: var(--m);
+  animation: blink 0.7s infinite alternate;
+}
+@keyframes blink {
+  to {
+    opacity: 0.18;
+  }
+}
+.question {
+  text-align: right;
+  margin: 24px 0 14px;
+  color: var(--m);
+  overflow-wrap: anywhere;
+}
+.answer a,
+details a {
+  font-size: 15px;
+  color: var(--m);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-right: 16px;
+}
+form {
+  display: flex;
+  align-items: center;
+  background: #080f14;
+  border: 1px solid #415259;
+  padding: 8px 9px 8px 18px;
+  border-radius: 14px;
+}
+form:focus-within {
+  border-color: var(--m);
+}
+input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+}
+input::placeholder {
+  color: #97a6ae;
+}
+form button {
+  background: var(--m);
+  color: #081617;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 24px;
+}
+form button:hover {
+  background: white;
+  color: black;
+}
+.chips,
+#tabs,
+#links {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+.chips button {
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #d4dfe2;
+}
+.chips button:hover,
+#tabs button:hover {
+  border-color: var(--m);
+}
+details {
+  font-size: 12px;
+  margin-top: 14px;
+  color: var(--d);
+}
+summary {
+  cursor: pointer;
+}
+details p {
+  font-size: 14px;
+}
+#work,
+#contact {
+  padding: 76px 0;
+  border-top: 1px solid var(--l);
+}
+h2 {
+  font-size: clamp(46px, 6vw, 85px);
+}
+#tabs {
+  margin: 35px 0;
+}
+#tabs button[aria-pressed="true"] {
+  color: #071714;
+  background: var(--m);
+}
+#study {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+}
+h3 {
+  font-size: 44px;
+}
+#focus {
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+#links a {
+  font-size: 15px;
+}
+.diagram {
+  background: #111c23;
+  border-radius: 20px;
+  padding: 26px;
+  border: 1px solid var(--l);
+}
+#steps {
+  display: grid;
+  gap: 16px;
+  margin: 22px 0;
+}
+#steps button {
+  position: relative;
+  text-align: left;
+  border: 1px solid #35454c;
+  background: #0b1419;
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+#steps button[aria-pressed="true"] {
+  border-color: var(--m);
+  color: var(--m);
+}
+#steps button + button:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 2px;
+  top: -17px;
+  left: 32px;
+  background: linear-gradient(#234048, var(--m), #234048);
+  background-size: 100% 200%;
+  animation: flow 1.5s linear infinite;
+}
+@keyframes flow {
+  to {
+    background-position: 0 200%;
+  }
+}
+#note {
+  color: var(--d);
+  min-height: 78px;
+}
+#contact > a {
+  font-size: clamp(17px, 3vw, 36px);
+  letter-spacing: -0.04em;
+}
+#copy {
+  margin-left: 14px;
+  text-decoration: underline;
+}
+#contact nav {
+  margin-top: 32px;
+}
+.paused *,
+.paused *:after,
+.paused *:before {
+  animation: none !important;
+}
+.paused {
+  scroll-behavior: auto;
+}
+@media (max-width: 800px) {
+  header {
+    height: 74px;
+  }
+  header nav {
+    gap: 6px;
+  }
+  header nav a:first-child {
+    display: none;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .contact {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+  .hero {
+    padding: 42px 0;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  h1 {
+    font-size: clamp(39px, 8.8vw, 68px);
+  }
+  h1 em {
+    font-size: 0.86em;
+  }
+  canvas {
+    width: 78%;
+    right: -4%;
+    top: 90px;
+    opacity: 0.55;
+  }
+  .hero > p {
+    max-width: 95%;
+    font-size: 16px;
+    text-shadow: 0 1px 6px #000;
+  }
+  .guide {
+    margin-top: 30px;
+    padding: 16px;
+  }
+  .label {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    gap: 6px;
+  }
+  small {
+    font-size: 10px;
+  }
+  .answer {
+    font-size: 16px;
+  }
+  .chips button,
+  #tabs button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  #study {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .diagram {
+    padding: 18px;
+  }
+  #work,
+  #contact {
+    padding: 52px 0;
+  }
+  #copy {
+    display: block;
+    margin: 14px 0;
+  }
+  #contact nav {
+    gap: 14px;
+  }
+}

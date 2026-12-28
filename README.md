@@ -1,47 +1,34 @@
-![Jaymin Patel • Applied AI Developer • Semantic search, machine learning and computer vision](ai-portrait.svg)
+[![Jaymin Patel • Applied AI Developer • Ask my interactive portfolio guide](guide.svg)](https://jaymin2969.github.io/Jaymin2969/)
 
 <p align="center">
-  <a href="mailto:pateljaymin2969@gmail.com">Email</a> ·
-  <a href="https://linkedin.com/in/jayminpatel">LinkedIn</a> ·
-  <a href="https://t.me/jayminpatel">Telegram</a> ·
-  <a href="https://github.com/Jaymin2969?tab=repositories">All repositories</a>
+  <a href="https://jaymin2969.github.io/Jaymin2969/"><strong>Ask my portfolio guide ↗</strong></a> &nbsp; · &nbsp;
+  <a href="https://jaymin2969.github.io/Jaymin2969/#work">Explore architecture</a> &nbsp; · &nbsp;
+  <a href="mailto:pateljaymin2969@gmail.com">Email me</a> &nbsp; · &nbsp;
+  <a href="https://linkedin.com/in/jayminpatel">LinkedIn</a>
 </p>
 
-## Applied AI Developer · Senior Full-Stack & Mobile Developer
+## Applied AI & software architecture
 
-I’m Jaymin Patel. I build AI features that run on the user’s device, from finding duplicate bug reports to routing support tickets and analyzing photos. I bring **7+ years in web and mobile development** to that work.
+I’m **Jaymin Patel**, a senior full-stack and mobile developer with 7+ years building web, mobile and streaming applications. My current work focuses on running AI in the browser so people can search, classify and analyze their own data on their devices.
 
-## Try my AI projects
+### Three engineering decisions you can inspect
 
-Both tools run in your browser without an account or API key.
+**01 &nbsp; / &nbsp; [Issue Echo](https://jaymin2969.github.io/issue-echo/) · Semantic search**
 
-| [![Try Issue Echo](echo.svg)](https://jaymin2969.github.io/issue-echo/) | [![Try Queue Teacher](queue.svg)](https://jaymin2969.github.io/queue-teacher/) |
-| --- | --- |
-| **Issue Echo** compares MiniLM embeddings with keyword search. Try the same bug report in both modes and see which matches move up. | **Queue Teacher** learns from tickets you label. See which words drive a prediction and when the classifier asks for human review. |
-| [Live demo](https://jaymin2969.github.io/issue-echo/) · [Source and tests](https://github.com/Jaymin2969/issue-echo) | [Live demo](https://jaymin2969.github.io/queue-teacher/) · [Source and tests](https://github.com/Jaymin2969/queue-teacher) |
+Can a bug report match another one with no keywords in common? Compare TF-IDF with quantized MiniLM embeddings in Transformers.js. The keyword path works immediately. The semantic path downloads the model on demand. [Inspect the ranking code ↗](https://github.com/Jaymin2969/issue-echo/blob/master/model.mjs)
 
-### [DatePe Photo Studio](https://github.com/Jaymin2969/datepe-photo-analyzer) · Computer vision
+**02 &nbsp; / &nbsp; [Queue Teacher](https://jaymin2969.github.io/queue-teacher/) · Explainable machine learning**
 
-This prototype uses **MediaPipe and BlazeFace** to locate faces in the browser. It measures photo quality and exports a report while keeping the image on the device. [Inspect the vision code](https://github.com/Jaymin2969/datepe-photo-analyzer/blob/HEAD/public/vision.js)
+When should a ticket go to a person? Train a Naive Bayes classifier, inspect the words behind its suggestion and see how often it defers in leave-one-out evaluation. [Inspect the review logic ↗](https://github.com/Jaymin2969/queue-teacher/blob/master/model.mjs)
 
-## AI skills in the code
+**03 &nbsp; / &nbsp; [DatePe Photo Studio](https://github.com/Jaymin2969/datepe-photo-analyzer) · Computer vision**
 
-| Area | Implementation |
-| --- | --- |
-| Natural language processing | [Transformers.js, quantized MiniLM embeddings, cosine similarity and TF-IDF](https://github.com/Jaymin2969/issue-echo/blob/master/model.mjs) |
-| Machine learning and evaluation | [Multinomial Naive Bayes, word-level explanations, review thresholds and leave-one-out cross-validation](https://github.com/Jaymin2969/queue-teacher/blob/master/model.mjs) |
-| Computer vision | [Local face detection, image measurements and browser inference](https://github.com/Jaymin2969/datepe-photo-analyzer/blob/HEAD/public/vision.js) |
+How can a browser assess a photo without uploading it? MediaPipe and BlazeFace locate the face locally. Separate measurement and scoring functions make the output easier to audit. [Inspect the vision pipeline ↗](https://github.com/Jaymin2969/datepe-photo-analyzer/blob/HEAD/public/vision.js)
 
-![I compare semantic search with keyword results, flag uncertain classifications for human review and process photos locally.](ai-conversation.svg)
+### Engineering background
 
-## Full-stack and mobile engineering
+I work across React, React Native, Next.js and TypeScript interfaces, Node.js and GraphQL APIs, and PostgreSQL, MongoDB and Firebase. My video work includes Android TV, Apple TV, HLS, DASH and DRM.
 
-- **Web and mobile** · TypeScript, JavaScript, React, Next.js, React Native
-- **Backend and data** · Node.js, Express, GraphQL, Firebase, PostgreSQL, MongoDB, MySQL, PHP
-- **Streaming** · Android TV, Apple TV, HLS, DASH, DRM
+[Dynamic Job Board](https://github.com/Jaymin2969/Dynamic-Job-Board) · [Expense Tracker](https://github.com/Jaymin2969/Expense-Tracker) · [Spa Booking System](https://github.com/Jaymin2969/spa-booking-system) · [Profile JSON](profile.json)
 
-[Dynamic Job Board](https://github.com/Jaymin2969/Dynamic-Job-Board) · [Expense Tracker](https://github.com/Jaymin2969/Expense-Tracker) · [Spa Booking System](https://github.com/Jaymin2969/spa-booking-system)
-
-![GitHub snapshot through December 28, 2026. 18 public repositories and 41 contributions in the preceding year.](activity.svg)
-
-[Profile JSON](profile.json) · [GitHub activity](https://github.com/Jaymin2969?tab=overview) · [Contact me about AI and full-stack roles](mailto:pateljaymin2969@gmail.com)
+**Have a role or a technical question?** [Email me directly](mailto:pateljaymin2969@gmail.com) or [message me on Telegram](https://t.me/jayminpatel).
