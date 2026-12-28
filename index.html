@@ -9,7 +9,7 @@
       content="Explore Jaymin Patel’s applied AI projects, architecture decisions and work across mobile, web and streaming."
     />
     <link rel="stylesheet" href="atelier.css" />
-    <link rel="stylesheet" href="voice.css" />
+    <link rel="stylesheet" href="talk.css" />
   </head>
   <body id="intro">
     <header>
@@ -83,13 +83,33 @@
             <b class="wave"><u></u><u></u><u></u><u></u><u></u></b>
             <div>
               <strong id="guideTitle">Jaymin’s portfolio guide</strong
-              ><small>Automated · Tap the mic to ask aloud</small>
+              ><small id="mode">AI guide · Runs on this device</small>
             </div>
             <button id="reset">Restart</button
             ><button id="close" aria-label="Close conversation">×</button>
           </div>
+          <div id="setup">
+            <strong>Chat with a local AI model</strong>
+            <p>
+              Qwen3 generates answers on your device and can make mistakes.
+              First use downloads about 410 MB from Hugging Face and jsDelivr.
+              Your browser may cache the model.
+            </p>
+            <div id="pending"></div>
+            <div class="loadrow">
+              <button id="activate">Load AI</button
+              ><span role="status" id="modelState">Wi-Fi recommended</span>
+            </div>
+            <a href="#work" onclick="this.closest('dialog').close()"
+              >Explore projects without downloading ↗</a
+            >
+          </div>
           <div id="dialogue" role="log" aria-live="polite"></div>
           <div class="chips"></div>
+          <div class="session">
+            <button id="call" aria-pressed="false">Start voice chat</button
+            ><button id="cancel" hidden>Stop answer</button>
+          </div>
           <div class="voicebar">
             <span id="voiceStatus" role="status"></span
             ><button type="button" id="speaker" aria-pressed="false">
@@ -99,7 +119,7 @@
           <form>
             <input
               aria-label="Message the portfolio guide"
-              placeholder="What can I help you with?"
+              placeholder="Ask about Jaymin…"
               maxlength="400"
               required
               autocomplete="off"
@@ -124,7 +144,7 @@
             ><button aria-label="Send message">↑</button>
           </form>
           <div class="direct">
-            Prefer to speak directly?
+            Talk to Jaymin directly
             <a href="mailto:pateljaymin2969@gmail.com">Email Jaymin ↗</a>
           </div>
         </section>
@@ -161,6 +181,6 @@
         </nav>
       </section>
     </main>
-    <script src="atelier.js?v=voice1"></script>
+    <script src="conversation.js"></script>
   </body>
 </html>

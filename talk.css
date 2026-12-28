@@ -1,0 +1,239 @@
+.voicebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 18px 10px;
+  font: 12px/1.35 system-ui;
+  color: #50617a;
+}
+#voiceStatus {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#speaker {
+  color: #183ebf;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #eef2ff;
+  cursor: pointer;
+}
+#speaker[aria-pressed="true"] {
+  background: #2246d7;
+  color: white;
+}
+form .mic,
+#question .mic {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex: none;
+  color: #2042ce;
+  background: #e7edff;
+  border: 0;
+}
+.mic svg,
+#question .mic svg {
+  width: 22px;
+  height: 22px;
+}
+form .mic[aria-pressed="true"],
+#question .mic[aria-pressed="true"] {
+  background: #bf3045;
+  color: white;
+  animation: listening 1.3s ease-out infinite;
+}
+.mic:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@keyframes listening {
+  from {
+    box-shadow: 0 0 0 0 #e9345855;
+  }
+  to {
+    box-shadow: 0 0 0 9px #e9345800;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic {
+    animation: none !important;
+  }
+}
+aside .voicebar {
+  padding: 12px 0 0;
+  color: #d4e9db;
+}
+aside #speaker,
+#question .mic {
+  color: #174936;
+  background: #d4f1e3;
+  margin-right: 5px;
+}
+aside #speaker[aria-pressed="true"] {
+  background: #ceff87;
+  color: #143d32;
+}
+#question input {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+}
+@media (max-height: 570px) {
+  .guide .chathead {
+    padding: 6px 12px;
+  }
+  .guide .chips {
+    max-height: 12dvh;
+  }
+  .guide .direct {
+    display: none;
+  }
+  .guide .voicebar {
+    padding-bottom: 5px;
+  }
+  .guide #dialogue {
+    padding: 7px;
+  }
+}
+#setup {
+  padding: 26px;
+  overflow: auto;
+  flex: 1;
+  background: linear-gradient(155deg, #eef2ff, #fff);
+}
+#setup strong {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+#setup p {
+  font-size: 16px;
+  margin: 12px 0;
+}
+#setup a {
+  display: inline-block;
+  color: #1a39b1;
+  margin-top: 20px;
+  font-size: 14px;
+  text-decoration: underline;
+}
+#pending {
+  font-size: 15px;
+  color: #30488d;
+  overflow-wrap: anywhere;
+}
+.loadrow,
+.session {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+#modelState {
+  font-size: 13px;
+  color: #3c506c;
+  flex: 1;
+}
+#call,
+#activate,
+#cancel {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 28px;
+  color: white;
+  background: var(--blue);
+}
+#call[aria-pressed="true"],
+#cancel {
+  background: #af2640;
+}
+#call:disabled,
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.guide:has(#setup:not([hidden])) {
+  height: auto;
+  max-height: 90dvh;
+}
+.guide:has(#setup:not([hidden]))
+  :is(#dialogue, .chips, .session, .voicebar, form, #reset) {
+  display: none;
+}
+.session {
+  padding: 0 18px 8px;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.session:after {
+  content: "Hands-free · Say “end conversation” to stop";
+  font-size: 12px;
+  color: #53617b;
+  flex: 1;
+  min-width: 110px;
+}
+.session:has(#cancel:not([hidden])):after {
+  display: none;
+}
+.thinking:after {
+  content: " ▍";
+  color: var(--blue);
+  animation: blink 0.55s alternate infinite;
+}
+.guide {
+  height: min(760px, 93dvh);
+}
+#dialogue {
+  min-height: 96px;
+}
+.guide .chips {
+  max-height: 14dvh;
+}
+@media (max-width: 500px) {
+  #mode {
+    max-width: 180px;
+  }
+  .guide .chips {
+    flex-wrap: nowrap;
+    overflow: auto;
+    flex-shrink: 0;
+  }
+  .chips button {
+    white-space: nowrap;
+  }
+  #setup {
+    padding: 20px;
+  }
+  .guide .chathead {
+    gap: 7px;
+  }
+  #mode {
+    font-size: 10px;
+  }
+  .chathead .wave {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  .guide .chips {
+    display: none;
+  }
+  .guide {
+    overflow: auto;
+  }
+}
+.guide:has(#setup:not([hidden])) #close {
+  margin-left: auto;
+}
+.session button:disabled {
+  cursor: default;
+}
+#dialogue {
+  scrollbar-width: thin;
+}
