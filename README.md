@@ -1,4 +1,4 @@
-![Jaymin Patel • Senior Full-Stack and Mobile Developer • 7+ years with React Native, React and Node.js](https://raw.githubusercontent.com/Jaymin2969/Jaymin2969/e1e804f002a2f1b54b2fcb18bc0bf968dbcfe64e/jaymin.svg)v=portrait)
+![Jaymin Patel • Applied AI Developer • Semantic search, machine learning and computer vision](ai-portrait.svg)
 
 <p align="center">
   <a href="mailto:pateljaymin2969@gmail.com">Email</a> ·
@@ -7,9 +7,11 @@
   <a href="https://github.com/Jaymin2969?tab=repositories">All repositories</a>
 </p>
 
-![I build mobile apps, web platforms and streaming TV apps. I’m exploring browser-based AI with React, TypeScript, Node.js, GraphQL, Firebase and PostgreSQL.](conversation.svg)
+## Applied AI Developer · Senior Full-Stack & Mobile Developer
 
-## AI projects you can try
+I’m Jaymin Patel. I build AI features that run on the user’s device, from finding duplicate bug reports to routing support tickets and analyzing photos. I bring **7+ years in web and mobile development** to that work.
+
+## Try my AI projects
 
 Both tools run in your browser without an account or API key.
 
@@ -18,12 +20,28 @@ Both tools run in your browser without an account or API key.
 | **Issue Echo** compares MiniLM embeddings with keyword search. Try the same bug report in both modes and see which matches move up. | **Queue Teacher** learns from tickets you label. See which words drive a prediction and when the classifier asks for human review. |
 | [Live demo](https://jaymin2969.github.io/issue-echo/) · [Source and tests](https://github.com/Jaymin2969/issue-echo) | [Live demo](https://jaymin2969.github.io/queue-teacher/) · [Source and tests](https://github.com/Jaymin2969/queue-teacher) |
 
-## Web, mobile and streaming
+### [DatePe Photo Studio](https://github.com/Jaymin2969/datepe-photo-analyzer) · Computer vision
 
-I build interfaces with React Native and Next.js, connect them to Node.js and GraphQL APIs, and work on video playback for Android TV and Apple TV using HLS, DASH and DRM.
+This prototype uses **MediaPipe and BlazeFace** to locate faces in the browser. It measures photo quality and exports a report while keeping the image on the device. [Inspect the vision code](https://github.com/Jaymin2969/datepe-photo-analyzer/blob/HEAD/public/vision.js)
+
+## AI skills in the code
+
+| Area | Implementation |
+| --- | --- |
+| Natural language processing | [Transformers.js, quantized MiniLM embeddings, cosine similarity and TF-IDF](https://github.com/Jaymin2969/issue-echo/blob/master/model.mjs) |
+| Machine learning and evaluation | [Multinomial Naive Bayes, word-level explanations, review thresholds and leave-one-out cross-validation](https://github.com/Jaymin2969/queue-teacher/blob/master/model.mjs) |
+| Computer vision | [Local face detection, image measurements and browser inference](https://github.com/Jaymin2969/datepe-photo-analyzer/blob/HEAD/public/vision.js) |
+
+![I compare semantic search with keyword results, flag uncertain classifications for human review and process photos locally.](ai-conversation.svg)
+
+## Full-stack and mobile engineering
+
+- **Web and mobile** · TypeScript, JavaScript, React, Next.js, React Native
+- **Backend and data** · Node.js, Express, GraphQL, Firebase, PostgreSQL, MongoDB, MySQL, PHP
+- **Streaming** · Android TV, Apple TV, HLS, DASH, DRM
 
 [Dynamic Job Board](https://github.com/Jaymin2969/Dynamic-Job-Board) · [Expense Tracker](https://github.com/Jaymin2969/Expense-Tracker) · [Spa Booking System](https://github.com/Jaymin2969/spa-booking-system)
 
 ![GitHub snapshot through December 28, 2026. 18 public repositories and 41 contributions in the preceding year.](activity.svg)
 
-[View current GitHub activity](https://github.com/Jaymin2969?tab=overview#year-link-2026) · [Get in touch](mailto:pateljaymin2969@gmail.com)
+[Profile JSON](profile.json) · [GitHub activity](https://github.com/Jaymin2969?tab=overview) · [Contact me about AI and full-stack roles](mailto:pateljaymin2969@gmail.com)

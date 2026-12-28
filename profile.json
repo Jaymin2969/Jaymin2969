@@ -1,0 +1,86 @@
+{
+  "name": "Jaymin Patel",
+  "headline": "Applied AI Developer | Senior Full-Stack & Mobile Developer",
+  "experience": {
+    "years_minimum": 7,
+    "area": "Web and mobile development"
+  },
+  "contact": {
+    "email": "pateljaymin2969@gmail.com",
+    "linkedin": "https://linkedin.com/in/jayminpatel",
+    "github": "https://github.com/Jaymin2969"
+  },
+  "ai_projects": [
+    {
+      "name": "Issue Echo",
+      "focus": "Semantic search",
+      "skills": [
+        "Natural language processing",
+        "Transformers.js",
+        "MiniLM embeddings",
+        "Cosine similarity",
+        "TF-IDF",
+        "Quantized inference"
+      ],
+      "repository": "https://github.com/Jaymin2969/issue-echo",
+      "implementation": "https://github.com/Jaymin2969/issue-echo/blob/HEAD/model.mjs",
+      "demo": "https://jaymin2969.github.io/issue-echo/"
+    },
+    {
+      "name": "Queue Teacher",
+      "focus": "Explainable text classification",
+      "skills": [
+        "Multinomial Naive Bayes",
+        "Leave-one-out cross-validation",
+        "Feature attribution",
+        "Human review thresholds"
+      ],
+      "repository": "https://github.com/Jaymin2969/queue-teacher",
+      "implementation": "https://github.com/Jaymin2969/queue-teacher/blob/HEAD/model.mjs",
+      "demo": "https://jaymin2969.github.io/queue-teacher/"
+    },
+    {
+      "name": "DatePe Photo Studio",
+      "focus": "Computer vision",
+      "skills": [
+        "MediaPipe Tasks Vision",
+        "BlazeFace",
+        "Face detection",
+        "On-device inference",
+        "Image quality assessment"
+      ],
+      "repository": "https://github.com/Jaymin2969/datepe-photo-analyzer",
+      "implementation": "https://github.com/Jaymin2969/datepe-photo-analyzer/blob/HEAD/public/vision.js"
+    }
+  ],
+  "engineering_skills": {
+    "languages": [
+      "JavaScript",
+      "TypeScript",
+      "PHP"
+    ],
+    "web_and_mobile": [
+      "React",
+      "Next.js",
+      "React Native"
+    ],
+    "backend": [
+      "Node.js",
+      "Express",
+      "GraphQL",
+      "Firebase"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB"
+    ],
+    "streaming": [
+      "Android TV",
+      "Apple TV",
+      "HLS",
+      "DASH",
+      "DRM"
+    ]
+  }
+}
