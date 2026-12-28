@@ -5,7 +5,7 @@ const $ = (s) => document.querySelector(s),
   canvas = $("#stage"),
   pin = $(".pin"),
   intro = $("#intro");
-function startScene() {
+function startScene(binary) {
   const context = canvas.getContext("webgl2", {
     antialias: true,
     powerPreference: "low-power",
@@ -348,25 +348,97 @@ function startScene() {
     material.side = T.DoubleSide;
     return mesh(group, g, material);
   }
-  const skin = color(0xab6645, 0.62),
-    suit = color(0x591e29, 0.91),
-    shirt = color(0x271c20),
-    nail = color(0xcd8667);
+  const skin = color(0xb57655, 0.58),
+    suit = color(0x531825, 0.86),
+    shirt = color(0x211b1b),
+    nail = color(0xda977e, 0.42);
+  const joints = [
+    [
+      [-0.191, 0.366, 0.061],
+      [-0.23500000000000001, 0.39, -0.1552],
+      [-0.2582, 0.318, -0.29550000000000004],
+      [-0.271, 0.246, -0.3714],
+      0.057,
+    ],
+    [
+      [-0.056, 0.377, 0.037],
+      [-0.06865, 0.401, -0.21680000000000002],
+      [-0.07532, 0.318, -0.38150000000000006],
+      [-0.079, 0.246, -0.4706000000000001],
+      0.061,
+    ],
+    [
+      [0.075, 0.365, 0.057],
+      [0.09315, 0.389, -0.178],
+      [0.10272, 0.318, -0.3305],
+      [0.108, 0.246, -0.413],
+      0.055,
+    ],
+    [
+      [0.196, 0.344, 0.104],
+      [0.2466, 0.368, -0.08259000000000001],
+      [0.27328, 0.318, -0.20367500000000005],
+      [0.28800000000000003, 0.246, -0.26918000000000003],
+      0.047,
+    ],
+    [
+      [-0.139, 0.309, 0.426],
+      [-0.241, 0.284, 0.326],
+      [-0.312, 0.246, 0.254],
+      [-0.384, 0.231, 0.217],
+      0.064,
+    ],
+  ];
+  const count = new DataView(binary).getUint32(0, true),
+    source = new Int16Array(binary, 4, 4 * count);
+  const handGeo = new T.BufferGeometry(),
+    positions = [],
+    tones = [],
+    poses = joints.map(() => []);
+  function bend(id, x, y, z) {
+    const [knuckle, mid, , end] = joints[id];
+    const u = clamp((knuckle[2] + 0.06 - z) / (knuckle[2] + 0.06 - end[2]));
+    const v = clamp((mid[2] - z) / (mid[2] - end[2]));
+    const drop = (id === 4 ? 0.029 : 0.047) * (0.72 * u + 0.28 * v);
+    return [0, -drop, 0.017 * u * (1 - v)];
+  }
+  for (let n = 0; n < count; n++) {
+    const [x, y, z, id] = [
+      source[n * 4] / 24000,
+      source[n * 4 + 1] / 24000,
+      source[n * 4 + 2] / 24000,
+      source[n * 4 + 3],
+    ];
+    positions.push(x, y, z);
+    const [base, mid, distal, end] = joints[id];
+    const crease = [mid, distal].reduce(
+      (f, p) => f + 0.1 * Math.exp(-(((z - p[2]) / 0.009) ** 2)),
+      0,
+    );
+    const warm = clamp((0.23 - z) * 2),
+      tone = 0.97 - crease + Math.random() * 0.038;
+    tones.push(tone, tone * (1 - 0.122 * warm), tone * (1 - 0.077 * warm));
+    for (let i = 0; i < 5; i++)
+      poses[i].push(...(i === id ? bend(i, x, y, z) : [0, 0, 0]));
+  }
+  skin.vertexColors = true;
+  handGeo.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
+  handGeo.setAttribute("color", new T.Float32BufferAttribute(tones, 3));
+  handGeo.setIndex(
+    new T.BufferAttribute(new Uint16Array(binary, 4 + 8 * count), 1),
+  );
+  handGeo.computeVertexNormals();
+  handGeo.morphTargetsRelative = true;
+  handGeo.morphAttributes.position = poses.map(
+    (p) => new T.Float32BufferAttribute(p, 3),
+  );
   const fingers = [],
     palms = [];
   for (const side of [-1, 1]) {
-    const arm = add(scene, new T.Group(), side * 0.566, 0, 0);
+    const arm = add(scene, new T.Group(), side * 0.55, 0, 0);
     arm.scale.x = side;
     palms.push(arm);
-    loft(arm, skin, [
-      [0, 0.296, -0.04, 0.23, 0.052],
-      [0, 0.31, 0.04, 0.307, 0.095],
-      [0, 0.33, 0.22, 0.32, 0.137],
-      [0.018, 0.32, 0.39, 0.293, 0.129],
-      [0.06, 0.305, 0.58, 0.203, 0.113],
-      [0.09, 0.303, 0.72, 0.196, 0.138],
-      [0.19, 0.324, 1.1, 0.223, 0.161],
-    ]);
+    const palm = mesh(arm, handGeo, skin);
     loft(arm, shirt, [
       [0.093, 0.308, 0.719, 0.197, 0.145],
       [0.105, 0.31, 0.724, 0.234, 0.165],
@@ -393,80 +465,73 @@ function startScene() {
         0.044,
         0.022,
       );
-    for (let i = 0; i < 5; i++) {
-      const thumb = i === 4,
-        len = [0.48, 0.525, 0.472, 0.36, 0.41][i],
-        w = [0.084, 0.082, 0.079, 0.068, 0.093][i];
-      const pivot = add(
-        arm,
-        new T.Group(),
-        thumb ? -0.226 : (i - 1.5) * 0.149,
-        thumb ? 0.305 : 0.337,
-        thumb ? 0.39 : 0.079,
+
+    joints.forEach(([start, mid, dip, end, r], i) => {
+      const tip = mesh(arm, new T.SphereGeometry(1, 18, 12), nail);
+      const a = new V(...dip),
+        b = new V(...end),
+        direction = b.clone().sub(a).normalize();
+      const normal = new V(0, 1, 0)
+        .addScaledVector(direction, -direction.y)
+        .normalize();
+      if (i === 4) normal.set(-0.24, 0.83, -0.48).normalize();
+      const across = normal.clone().cross(direction).normalize();
+      tip.quaternion.setFromRotationMatrix(
+        new T.Matrix4().makeBasis(
+          across,
+          direction.clone().cross(across),
+          direction,
+        ),
       );
-      pivot.rotation.y = thumb ? 0.78 : (1.5 - i) * 0.099;
-      const profile = [
-        [1, -0.123, 0.12],
-        [0.97, -0.123, 0.67],
-        [0.88, -0.103, 0.88],
-        [0.76, -0.055, 0.87],
-        [0.7, -0.04, 0.85],
-        [0.53, 0.005, 0.96],
-        [0.45, 0.022, 1],
-        [0.34, 0.026, 1],
-        [0.12, 0.018, 1.03],
-        [-0.13, 0, 1],
-      ];
-      loft(
-        pivot,
-        skin,
-        profile.map(([z, y, r]) => [0, y, -z * len, w * r, w * r * 0.86]),
-      );
-      const tip = mesh(
-        pivot,
-        new T.SphereGeometry(1, 16, 10),
-        nail,
-        0,
-        -0.043,
-        -0.864 * len,
-      );
-      tip.scale.set(w * 0.57, 0.01, 0.067);
-      tip.rotation.x = -0.54;
-      const end = new V(0, -0.14, -len * 0.94);
-      pivot.localToWorld(end);
+      tip.scale.set(r * 0.614, 0.008, r * 0.835);
+      const center = b
+        .clone()
+        .lerp(a, 0.29)
+        .addScaledVector(normal, r * 0.786);
+      tip.position.copy(center);
+      const contact = arm.localToWorld(b.clone());
       const key = keys.reduce((a, b) =>
-        a.position.distanceToSquared(end) < b.position.distanceToSquared(end)
+        a.position.distanceToSquared(contact) <
+        b.position.distanceToSquared(contact)
           ? a
           : b,
       );
-      fingers.push({ pivot, thumb, key, index: i + (side === 1 ? 5 : 0), len });
-    }
+      fingers.push({
+        palm,
+        tip,
+        i,
+        key,
+        center,
+        delta: new V(...bend(i, ...end)),
+        id: i + (side === 1 ? 5 : 0),
+      });
+    });
   }
   const order = [1, 5, 7, 0, 6, 2, 4, 8, 5, 0, 3, 7, 1, 6, 9, 0];
   function type(t) {
-    const beat = t * 5.5,
+    const beat = t * 4.9,
       b = Math.floor(beat),
       v = beat - b;
     for (const k of keys) k.position.y = 0.135;
     palms.forEach((a, i) => {
-      a.position.y = 0.004 * Math.cos(4 * t + i);
-      a.position.x = (i ? 1 : -1) * (0.63 + 0.016 * Math.sin(3 * t + i));
+      a.position.x = (i ? 1 : -1) * (0.55 + 0.023 * Math.sin(t * 2.8 + i));
+      a.position.z = 0.023 * Math.sin(t * 3.4 + i);
+      a.rotation.y = (i ? 1 : -1) * (0.073 + 0.018 * Math.sin(t * 2 + i));
     });
-    for (const f of fingers) {
-      const hit =
-        order[b % order.length] === f.index ? Math.sin(PI * v) ** 2 : 0;
-      f.pivot.rotation.x =
-        (f.thumb ? 0.106 : 0.055) +
-        0.021 * Math.sin(8 * t + f.index) -
-        (hit * (f.thumb ? 0.055 : 0.059)) / f.len;
-      f.key.position.y = Math.min(f.key.position.y, 0.135 - 0.011 * hit);
-    }
+    fingers.forEach(({ palm, tip, i, key, center, delta, id }) => {
+      const press = order[b % order.length] === id ? Math.sin(PI * v) ** 2 : 0;
+      const amount =
+        press - 0.19 * (0.5 + 0.5 * Math.sin(7 * t + id)) * (1 - press);
+      palm.morphTargetInfluences[i] = amount;
+      tip.position.copy(center).addScaledVector(delta, amount * 0.92);
+      key.position.y = Math.min(key.position.y, 0.135 - 0.012 * press);
+    });
   }
   const point = new V(),
     look = new V();
   function resize() {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight;
+    const w = pin.clientWidth,
+      h = pin.clientHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     render.setPixelRatio(Math.min(devicePixelRatio, 1.65));
@@ -502,18 +567,18 @@ function startScene() {
       z = smooth((p - 0.51) / 0.46),
       a = (1 - s) * 1.36;
     const narrow = clamp((1.35 - camera.aspect) / 0.93);
-    const d = (3.65 + 1.15 * s + narrow * 2.45) * (1 - z) + z * 0.27;
+    const d = (4.21 + 0.59 * s + narrow * 2.45) * (1 - z) + z * 0.27;
     const center = 1.057 + Math.sin(0.211);
     point.set(
       Math.sin(a) * d,
-      1.57 + 1.42 * Math.sin(s * 2.15) + narrow * 0.52,
+      1.86 + 1.13 * Math.sin(s * 2.15) + narrow * 0.52,
       Math.cos(a) * d,
     );
     point.y += (1.152 - point.y) * z;
     point.z -= center * z;
     look.set(
       0,
-      0.36 + 0.49 * s + 0.24 * z,
+      0.58 + 0.27 * s + 0.24 * z,
       -0.17 - (center - 0.17) * smooth((p - 0.26) / 0.51),
     );
     camera.position.copy(point);
@@ -525,4 +590,14 @@ function startScene() {
   }
   requestAnimationFrame(frame);
 }
-startScene();
+window.scenePending = true;
+fetch("hand.bin")
+  .then((r) => {
+    if (!r.ok) throw Error("Hand asset unavailable");
+    return r.arrayBuffer();
+  })
+  .then((bytes) => {
+    startScene(bytes);
+    if (window.sceneLoaded) document.documentElement.classList.remove("no3d");
+  })
+  .catch(() => document.documentElement.classList.add("no3d"));
