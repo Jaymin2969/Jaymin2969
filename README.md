@@ -1,11 +1,18 @@
-[![Jaymin Patel • Applied AI Developer • Ask my interactive portfolio guide](guide.svg)](https://jaymin2969.github.io/Jaymin2969/)
+[![Jaymin Patel · Applied AI and software architecture · Talk to my portfolio guide](welcome.svg)](https://jaymin2969.github.io/Jaymin2969/#ask)
 
 <p align="center">
-  <a href="https://jaymin2969.github.io/Jaymin2969/"><strong>Ask my portfolio guide ↗</strong></a> &nbsp; · &nbsp;
-  <a href="https://jaymin2969.github.io/Jaymin2969/#work">Explore architecture</a> &nbsp; · &nbsp;
-  <a href="mailto:pateljaymin2969@gmail.com">Email me</a> &nbsp; · &nbsp;
-  <a href="https://linkedin.com/in/jayminpatel">LinkedIn</a>
-</p>
+<a href="https://jaymin2969.github.io/Jaymin2969/#work"><img src="tour.svg" alt="Explore architecture" width="24%"></a><a href="mailto:pateljaymin2969@gmail.com"><img src="email.svg" alt="Email Jaymin" width="24%"></a><a href="https://linkedin.com/in/jayminpatel"><img src="network.svg" alt="LinkedIn" width="24%"></a><a href="https://t.me/jayminpatel"><img src="message.svg" alt="Telegram" width="24%"></a></p>
+
+[![Stockroom Agent — inventory forecasting and MCP tools. Open planner](forecast.svg)](https://jaymin2969.github.io/stockroom-agent/)
+
+[![Issue Echo — semantic search. Find duplicate bugs](matching.svg)](https://jaymin2969.github.io/issue-echo/)
+
+[![Queue Teacher — classify support tickets](routing.svg)](https://jaymin2969.github.io/queue-teacher/)
+
+[![DatePe Photo Studio — local computer vision. View source](scan.svg)](https://github.com/Jaymin2969/datepe-photo-analyzer)
+
+<details>
+<summary><strong>Technical notes, source code and experience</strong></summary>
 
 ## Applied AI & software architecture
 
@@ -40,3 +47,5 @@ I work across React, React Native, Next.js and TypeScript interfaces, Node.js an
 [Dynamic Job Board](https://github.com/Jaymin2969/Dynamic-Job-Board) · [Expense Tracker](https://github.com/Jaymin2969/Expense-Tracker) · [Spa Booking System](https://github.com/Jaymin2969/spa-booking-system) · [Profile JSON](profile.json)
 
 **Have a role or a technical question?** [Email me directly](mailto:pateljaymin2969@gmail.com) or [message me on Telegram](https://t.me/jayminpatel).
+
+</details>

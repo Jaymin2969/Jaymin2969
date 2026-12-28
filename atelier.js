@@ -353,6 +353,7 @@ function select(i) {
   $("#steps button").click();
 }
 function answer(text, links = []) {
+  voice.read(text);
   const log = $("#dialogue"),
     el = create(log, "div", "", "answer typing");
   el.setAttribute("aria-busy", "true");
@@ -429,6 +430,7 @@ function handoff() {
   );
 }
 function ask(raw) {
+  voice.stop();
   raw = raw.trim();
   if (!raw) return;
   finish();
@@ -711,6 +713,7 @@ function ask(raw) {
   );
 }
 function reset() {
+  voice.stop();
   finish();
   $("#dialogue").replaceChildren();
   topic = -1;
@@ -838,3 +841,161 @@ init({
     streaming: ["Android TV", "Apple TV", "HLS", "DASH", "DRM"],
   },
 });
+
+const voice = setupVoice($("form"), true);
+modal.addEventListener("close", () => {
+  voice.stop();
+  if (location.hash === "#ask")
+    history.replaceState(null, "", location.pathname + location.search);
+});
+function openFromLink() {
+  if (location.hash === "#ask") {
+    openChat();
+    $(".mic").focus({ preventScroll: true });
+  }
+}
+addEventListener("hashchange", openFromLink);
+openFromLink();
+/* One utterance per explicit click. No recording or audio storage by this page. */
+function setupVoice(form, autoSend) {
+  const recognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+  const synth = window.speechSynthesis;
+  const mic = form.querySelector(".mic"),
+    field = form.querySelector("input");
+  const status = document.querySelector("#voiceStatus"),
+    speaker = document.querySelector("#speaker");
+  const hint = "Your browser may process speech online.";
+  let session = null,
+    watchdog,
+    spoken = false,
+    currentSpeech;
+  const report = (s) => (status.textContent = s);
+  function quiet() {
+    if (currentSpeech) {
+      currentSpeech = null;
+      synth.cancel();
+    }
+  }
+  function cancel(message = "") {
+    const r = session;
+    session = null;
+    clearTimeout(watchdog);
+    if (r) {
+      try {
+        r.abort();
+      } catch {}
+    }
+    mic.setAttribute("aria-pressed", "false");
+    mic.setAttribute("aria-label", "Start microphone");
+    field.readOnly = false;
+    if (recognition) report(message || hint);
+  }
+  function stop() {
+    cancel();
+    quiet();
+  }
+  if (!recognition) {
+    mic.disabled = true;
+    mic.title = "Speech recognition unavailable";
+    report("Voice input unavailable in this browser. Type a question instead.");
+  } else report(hint);
+  if (!synth || !window.SpeechSynthesisUtterance) speaker.hidden = true;
+  speaker.onclick = () => {
+    spoken = !spoken;
+    speaker.setAttribute("aria-pressed", String(spoken));
+    speaker.textContent = spoken ? "Spoken replies on" : "Spoken replies off";
+    if (!spoken) quiet();
+  };
+  function read(text) {
+    if (!spoken || session || document.hidden) return;
+    quiet();
+    const u = new SpeechSynthesisUtterance(text);
+    currentSpeech = u;
+    u.lang = "en-IN";
+    u.onend = () => {
+      if (currentSpeech === u) currentSpeech = null;
+    };
+    u.onerror = () => {
+      if (currentSpeech === u) {
+        currentSpeech = null;
+        report("Playback unavailable. Read the reply above.");
+      }
+    };
+    synth.speak(u);
+  }
+  mic.onclick = () => {
+    if (session) {
+      cancel("Listening cancelled. Tap the mic to try again.");
+      return;
+    }
+    quiet();
+    const original = field.value.trim();
+    try {
+      const r = new recognition();
+      session = r;
+      r.lang = navigator.language?.startsWith("en")
+        ? navigator.language
+        : "en-IN";
+      r.interimResults = true;
+      r.continuous = false;
+      field.readOnly = true;
+      mic.setAttribute("aria-pressed", "true");
+      mic.setAttribute("aria-label", "Cancel microphone");
+      report("Waiting for microphone access…");
+      watchdog = setTimeout(() => {
+        if (session === r) cancel("Timed out. Tap the mic to try again.");
+      }, 30000);
+      r.onstart = () => {
+        if (session === r) report("Listening… Tap the mic to cancel.");
+      };
+      r.onerror = (e) => {
+        if (session !== r) return;
+        const errors = {
+          "not-allowed":
+            "Microphone access blocked. Allow it in site settings or type below.",
+          "service-not-allowed":
+            "Voice service unavailable. Type your question instead.",
+          "no-speech": "I didn’t catch that. Tap the mic and try again.",
+          network:
+            "Speech service unreachable. Check your connection or type below.",
+          "audio-capture": "No microphone available. Check your input device.",
+        };
+        cancel(
+          errors[e.error] || "Couldn’t hear you. Try again or type below.",
+        );
+      };
+      r.onend = () => {
+        if (session === r) cancel("No question received. Tap to try again.");
+      };
+      r.onresult = (e) => {
+        if (session !== r) return;
+        const results = Array.from(e.results),
+          text = results
+            .map((x) => x[0].transcript)
+            .join(" ")
+            .trim();
+        if (!text) return;
+        if (!results.every((x) => x.isFinal)) {
+          report("Listening… " + text.slice(-64));
+          return;
+        }
+        const full = [original, text].filter(Boolean).join(" ");
+        cancel("Check your words, then press ↑ to send.");
+        field.value = full.slice(0, field.maxLength);
+        if (full.length > field.maxLength)
+          report("Message shortened. Review it before sending.");
+        else if (autoSend && !original) form.requestSubmit();
+      };
+      r.start();
+    } catch {
+      cancel("Microphone could not start. You can still type.");
+    }
+  };
+  form.addEventListener("submit", stop, true);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+  });
+  window.addEventListener("pagehide", stop);
+  return { read, stop };
+}

@@ -1,0 +1,103 @@
+.voicebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 18px 10px;
+  font: 12px/1.35 system-ui;
+  color: #50617a;
+}
+#voiceStatus {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#speaker {
+  color: #183ebf;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #eef2ff;
+  cursor: pointer;
+}
+#speaker[aria-pressed="true"] {
+  background: #2246d7;
+  color: white;
+}
+form .mic,
+#question .mic {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex: none;
+  color: #2042ce;
+  background: #e7edff;
+  border: 0;
+}
+.mic svg,
+#question .mic svg {
+  width: 22px;
+  height: 22px;
+}
+form .mic[aria-pressed="true"],
+#question .mic[aria-pressed="true"] {
+  background: #bf3045;
+  color: white;
+  animation: listening 1.3s ease-out infinite;
+}
+.mic:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@keyframes listening {
+  from {
+    box-shadow: 0 0 0 0 #e9345855;
+  }
+  to {
+    box-shadow: 0 0 0 9px #e9345800;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic {
+    animation: none !important;
+  }
+}
+aside .voicebar {
+  padding: 12px 0 0;
+  color: #d4e9db;
+}
+aside #speaker,
+#question .mic {
+  color: #174936;
+  background: #d4f1e3;
+  margin-right: 5px;
+}
+aside #speaker[aria-pressed="true"] {
+  background: #ceff87;
+  color: #143d32;
+}
+#question input {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+}
+@media (max-height: 570px) {
+  .guide .chathead {
+    padding: 6px 12px;
+  }
+  .guide .chips {
+    max-height: 12dvh;
+  }
+  .guide .direct {
+    display: none;
+  }
+  .guide .voicebar {
+    padding-bottom: 5px;
+  }
+  .guide #dialogue {
+    padding: 7px;
+  }
+}

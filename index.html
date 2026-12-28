@@ -9,6 +9,7 @@
       content="Explore Jaymin Patel’s applied AI projects, architecture decisions and work across mobile, web and streaming."
     />
     <link rel="stylesheet" href="atelier.css" />
+    <link rel="stylesheet" href="voice.css" />
   </head>
   <body id="intro">
     <header>
@@ -63,12 +64,12 @@
         <div class="promptHead">
           <b class="wave"><u></u><u></u><u></u><u></u><u></u></b>
           <div>
-            <strong>Ask my portfolio guide</strong>
+            <strong>Talk to my portfolio guide</strong>
             <div id="starter">What would you like to know?</div>
           </div>
         </div>
         <div class="shortcuts">
-          <button data-question="I need some help">I need help</button
+          <button data-chat>Talk or type</button
           ><button data-question="I’m hiring">I’m hiring</button
           ><button data-question="Show me an AI project">AI projects</button
           ><button class="round" data-chat aria-label="Open conversation">
@@ -82,13 +83,19 @@
             <b class="wave"><u></u><u></u><u></u><u></u><u></u></b>
             <div>
               <strong id="guideTitle">Jaymin’s portfolio guide</strong
-              ><small>Automated · Replies stay in this tab</small>
+              ><small>Automated · Tap the mic to ask aloud</small>
             </div>
             <button id="reset">Restart</button
             ><button id="close" aria-label="Close conversation">×</button>
           </div>
           <div id="dialogue" role="log" aria-live="polite"></div>
           <div class="chips"></div>
+          <div class="voicebar">
+            <span id="voiceStatus" role="status"></span
+            ><button type="button" id="speaker" aria-pressed="false">
+              Spoken replies off
+            </button>
+          </div>
           <form>
             <input
               aria-label="Message the portfolio guide"
@@ -96,7 +103,25 @@
               maxlength="400"
               required
               autocomplete="off"
-            /><button aria-label="Send message">↑</button>
+            /><button
+              type="button"
+              class="mic"
+              aria-label="Start microphone"
+              aria-pressed="false"
+              aria-describedby="voiceStatus"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <rect x="9" y="2" width="6" height="13" rx="3" />
+                <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6" />
+              </svg></button
+            ><button aria-label="Send message">↑</button>
           </form>
           <div class="direct">
             Prefer to speak directly?
@@ -136,6 +161,6 @@
         </nav>
       </section>
     </main>
-    <script src="atelier.js"></script>
+    <script src="atelier.js?v=voice1"></script>
   </body>
 </html>
