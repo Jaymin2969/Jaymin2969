@@ -468,8 +468,6 @@ const bio =
   "Jaymin Patel is a senior full-stack and mobile developer with 7+ years in web and mobile development. The 7+ years refer to web and mobile only. Duration of AI experience is not listed. He builds applied AI tools. Skills include JavaScript, TypeScript, React, React Native, Next.js, Node.js, GraphQL, PostgreSQL, Firebase, and video streaming on Android TV and Apple TV using HLS, DASH and DRM.";
 const directory =
   "Projects: Stockroom Agent (inventory forecasting), Issue Echo (semantic bug search), Queue Teacher (support ticket classification), DatePe Photo Studio (photo quality).";
-const rules =
-  "You are the friendly AI guide to Jaymin Patel’s portfolio. Answer the visitor in natural spoken English, in one or two short sentences. Refer to Jaymin as he. Use only the supplied profile. When unknown, tell the visitor to ask Jaymin directly. Stay on topic. No lists or links.";
 function contextFor(question, prior) {
   let matches = tags.flatMap((r, i) => (r.test(question) ? [i] : []));
   if (
@@ -485,209 +483,26 @@ function contextFor(question, prior) {
     matches = [prior];
   if (/job board|expense tracker|spa booking|spa management/i.test(question))
     matches = [];
-  const knowledge = matches.length
-    ? matches.map((i) => notes[i])
-    : /mobile|android|ios|expense|job board|web projects|front.end|spa booking|spa management|streaming|video|React Native/i.test(
-          question,
-        )
-      ? [bio]
-      : [bio, directory];
-  if (
-    matches.length === 1 &&
-    /limitations?|weakness|trade.off|risks?/i.test(question)
-  ) {
-    knowledge.push(
-      [
-        "Limits: observed sales may miss demand on stockout days. No backorders, pending deliveries or supplier minimums are modeled. Sales history must be complete.",
-        "Limits: semantically similar symptoms can have different root causes. Human review is required. Short English reports work best.",
-        "Limits: word order and negation can be missed. Small training sets can bias the classifier. Human review is needed for close scores.",
-        "Limits: the strongest detection may be the wrong subject in a group photo. Lighting can affect results.",
-      ][matches[0]],
-    );
-  }
-  if (
-    matches.length === 1 &&
-    matches[0] === 0 &&
-    !/test|validat|measur|accura|model|how|compar|data|limit|demo|sample|histor/i.test(
-      question,
-    )
-  )
-    knowledge[0] =
-      "Stockroom Agent is a prototype built by Jaymin Patel to help cafés and shops. It uses daily sales to forecast demand, flag early shortages and propose a purchase draft under a budget. A person reviews orders. Four read-only MCP tools let assistants explain and compare inventory plans.";
-  if (/mobile|react native|expense|ios|android/i.test(question))
-    knowledge.push(
-      "Example of his mobile development: Expense Tracker uses Expo, React Native and React Navigation to add expenses, calculate totals and support safe areas on Android and iOS.",
-    );
-  if (/job board|next.js|front.end|frontend|web projects/i.test(question))
-    knowledge.push(
-      "Jaymin’s Dynamic Job Board uses Next.js, TypeScript and Framer Motion. It filters jobs by department and type, searches titles and skills, and opens job details in a sliding panel.",
-    );
-  if (/spa|appointment|booking|scheduling/i.test(question))
-    knowledge.push(
-      "The Natureland Spa Management System includes therapist scheduling, room availability across locations and appointment management.",
-    );
-  if (/hire|hiring|recruiter/i.test(question))
-    knowledge.push(
-      "Ask what role or product the visitor is hiring for. Jaymin can discuss it via the email link below.",
-    );
-  if (/skills|stack|language|tools|technolog/i.test(question))
-    knowledge.push(
-      "Additional skills: PHP, Express, MongoDB and MySQL. AI tools: MiniLM, Transformers.js, MediaPipe, BlazeFace, MCP.",
-    );
-  if (
-    /employer|where (does he|does jaymin|do you) work|current company|which compan|what compan|past compan|salary|\bage\b|school|university|college|graduat|availability|when can|location|live in|phone|client names|team size|degree|certification|employed|work(ed|s)? (at|for)/i.test(
-      question,
-    )
-  )
-    return { matches: [], system: "unlisted" };
-  if (/(contact|email|reach|hire|connect|call him|talk to)/i.test(question))
-    knowledge.push(
-      "The Email Jaymin button below opens a direct email. His public address is pateljaymin2969@gmail.com.",
-    );
-  if (
-    /^(hi|hey|hello|who are you|what can you do|can you help|i need (some )?help)[?.! ]*$/i.test(
-      question,
-    )
-  )
-    knowledge.splice(
-      0,
-      knowledge.length,
-      "You are an automated guide for Jaymin Patel, a web and mobile developer who builds AI projects. Welcome the visitor and ask one friendly question about what they are looking for.",
-    );
-  if (
-    matches.length &&
-    /recommend|what should|suggest|my shop|my business|my caf|our team|solution/i.test(
-      question,
-    )
-  )
-    knowledge.push(
-      "Recommend " +
-        projects[matches[0]].name +
-        " by name, and explain how it addresses this business need.",
-    );
-  if (
-    /who are you|are you (real|a human|jaymin)|what are you|your name/i.test(
-      question,
-    )
-  )
-    knowledge.splice(
-      0,
-      knowledge.length,
-      "Your identity: an AI portfolio assistant. You guide visitors through Jaymin’s engineering projects. Introduce yourself as an AI assistant, then ask what the visitor is looking for.",
-    );
-  if (
-    /years?|how long|since when|duration/i.test(question) &&
-    /\b(ai|ml)\b|artificial intelligence|machine learning/i.test(question)
-  )
-    return { matches: [], system: "timeline" };
-  return { matches, system: rules + "\n" + knowledge.join("\n") };
+  return { matches };
 }
-const engineRoot = "https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/";
-const weights =
-  "https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf";
-async function boot(signal, progress) {
-  const { Wllama } = await import(engineRoot + "index.js");
-  signal.throwIfAborted();
-  const engine = new Wllama({ default: engineRoot + "wasm/wllama.wasm" });
-  try {
-    await engine.loadModelFromUrl(weights, {
-      n_ctx: 2048,
-      n_threads: 1,
-      signal,
-      progressCallback: ({ loaded, total }) => {
-        if (total) progress(Math.min(100, Math.round((loaded * 100) / total)));
-      },
-    });
-    signal.throwIfAborted();
-    return engine;
-  } catch (e) {
-    try {
-      await engine.exit();
-    } catch {}
-    throw e;
-  }
-}
-async function generate(engine, system, history, raw, signal) {
-  const timeline =
-    "Jaymin has 7+ years in web and mobile development. His portfolio doesn’t specify how many years he’s worked in AI.";
-  if (system === "timeline") return timeline;
-  if (system === "unlisted")
-    return "That detail isn’t in Jaymin’s public profile. You can ask him directly using the email link below.";
-  const follow =
-    /\b(it|he|his|that|this|those|they|them|there|more|other|why|also|its|both)\b/i.test(
-      raw,
-    );
-  const prior =
-    follow &&
-    !/mobile|expense|job board|spa booking|spa management|streaming|how many years|who is|employer/i.test(
-      raw,
-    ) &&
-    !/unknown|Your identity/.test(system)
-      ? history
-          .slice(-4)
-          .map((m) => m.role + ": " + m.content.slice(0, 200))
-          .join("\n")
-      : "";
-  const messages = [
-    { role: "system", content: rules },
-    {
-      role: "user",
-      content:
-        (prior ? "Prior discussion (context only):\n" + prior + "\n" : "") +
-        "Verified profile:\n" +
-        system.slice(rules.length + 1) +
-        "\nVisitor asks: " +
-        raw +
-        "\nReply using the profile. /no_think",
-    },
-  ];
-  const stream = await engine.createChatCompletion({
-    messages,
-    cache_prompt: true,
-    chat_template_kwargs: { enable_thinking: false },
-    temperature: 0.15,
-    top_k: 20,
-    top_p: 0.85,
-    repeat_penalty: 1.12,
-    max_tokens: 110,
-    stream: true,
-    abortSignal: signal,
+// Set to the HTTPS Worker URL ending in /ask after deployment.
+const endpoint = "https://jaymin-portfolio-guide.jaymin2969.workers.dev/ask";
+async function generate(history, raw, signal) {
+  if (!endpoint) throw Error("Not configured");
+  const turns = [...history.map((t) => t.content), raw];
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ turns }),
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    signal: AbortSignal.any([signal, AbortSignal.timeout(18000)]),
   });
-  let output = "";
-  for await (const part of stream) {
-    signal.throwIfAborted();
-    output += part.choices?.[0]?.delta?.content || "";
-  }
-  const text = output
-    .replace(/[*#`]/g, "")
-    .replace(/, ensuring [^.!?]+/gi, "")
-    .replace(/<think>[\s\S]*?(<\/think>|$)/g, "")
-    .trim();
-  if (!text) throw Error("Empty response");
-  if (/\b(I am|I'm|I’m|My name is) Jaymin(?!['’]s)/i.test(text))
-    return "I’m the AI guide for Jaymin’s portfolio. What would you like to know about his work?";
-  if (
-    /(years?|yrs?)\s+(of (experience )?|in |with |working (in |with )){0,3}(applied |generative )?(ai\b|ml\b|artificial intelligence|machine learning)|\bai (experience|career).{0,25}years?/i.test(
-      text,
-    )
-  )
-    return timeline;
-  if (
-    /https?:|[\w.-]+@[\w.-]+/.test(text) &&
-    !text.includes("pateljaymin2969@gmail.com")
-  )
-    return "You can use the verified contact link below to reach Jaymin directly.";
-  if (/42 (products|items|SKUs)/i.test(text))
-    return text.replace(
-      /42 (products|items|SKUs)/gi,
-      "42 days of sales per product",
-    );
-  return (text.match(/[\s\S]*?[.!?](?=\s|$)/g) || [text])
-    .slice(0, 2)
-    .join("")
-    .trim();
+  if (!response.ok) throw Error("Unavailable");
+  const { answer } = await response.json();
+  if (typeof answer !== "string" || !answer.trim()) throw Error("Empty reply");
+  return answer.trim().slice(0, 800);
 }
-
 function setupVoice() {
   const Recognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -710,14 +525,13 @@ function setupVoice() {
     silent = 0;
   const report = (v) => (label.textContent = v);
   function sync() {
-    mic.disabled = !Recognition || !model || !!job;
+    mic.disabled = !Recognition || !!job;
     mic.setAttribute("aria-pressed", String(!!listener));
     mic.setAttribute(
       "aria-label",
       listener ? "Cancel microphone" : "Start microphone",
     );
-    loop.disabled =
-      !Recognition || !canSpeak || !model || (!continuous && !!job);
+    loop.disabled = !Recognition || !canSpeak || (!continuous && !!job);
     loop.setAttribute("aria-pressed", String(continuous));
     loop.textContent = continuous ? "End conversation" : "Start voice chat";
     speaker.hidden = !canSpeak || continuous;
@@ -785,8 +599,7 @@ function setupVoice() {
     }
   }
   function listen() {
-    if (!Recognition || document.hidden || !modal.open || !model || job)
-      return stop();
+    if (!Recognition || document.hidden || !modal.open || job) return stop();
     if (input.value.trim())
       return stop("Send or clear your typed question before speaking.");
     interrupt();
@@ -895,18 +708,14 @@ function setupVoice() {
 
 const modal = $("dialog"),
   input = $("form input"),
-  log = $("#dialogue"),
-  activate = $("#activate"),
-  notice = $("#modelState");
-let model = null,
-  job = null,
-  loading = null,
+  log = $("#dialogue");
+let job = null,
   historyTurns = [],
-  pending = "",
   epoch = 0;
+if (!endpoint) $("#mode").textContent = "Offline preview · Profile notes only";
 const voice = setupVoice();
 function update() {
-  input.disabled = !model || !!job;
+  input.disabled = !!job;
   $('form button[aria-label="Send message"]').disabled = input.disabled;
   $("#cancel").hidden = !job;
   voice.sync();
@@ -916,7 +725,9 @@ function welcome() {
   create(
     log,
     "div",
-    "Hi! I’m Jaymin’s AI guide. Ask me about his experience, compare projects or dig into an engineering decision.",
+    endpoint
+      ? "Hi, I’m Jaymin’s AI guide. Are you hiring for a role or exploring a project? Tell me what you’re working on."
+      : "Cloud AI isn’t connected yet. Type a project name to see saved notes.",
     "answer",
   );
   suggestions([
@@ -929,20 +740,15 @@ function suggestions(arr) {
   $(".chips").replaceChildren();
   arr.forEach((s) => (create($(".chips"), "button", s).onclick = () => ask(s)));
 }
-function offer(raw) {
-  pending = raw;
-  $("#pending").textContent = raw ? "Your question · " + raw : "";
-  $("#setup").hidden = false;
-}
 function reset() {
   cancel();
   historyTurns = [];
   topic = -1;
-  pending = "";
+
   input.value = "";
   $(".direct a").href = "mailto:pateljaymin2969@gmail.com";
   $(".direct a").textContent = "Email Jaymin ↗";
-  $("#pending").textContent = "";
+
   welcome();
 }
 function cancel() {
@@ -953,66 +759,17 @@ function cancel() {
     job = null;
     log.querySelector(".thinking")?.remove();
   }
-  if (loading) {
-    loading.abort();
-    loading = null;
-    activate.textContent = "Load AI";
-    notice.textContent = "Download cancelled. You can retry.";
-  }
   update();
 }
-activate.onclick = async () => {
-  if (loading) {
-    cancel();
-    return;
-  }
-  const controller = (loading = new AbortController());
-  activate.textContent = "Cancel";
-  notice.textContent = "Connecting to the model…";
-  try {
-    const engine = await boot(controller.signal, (pct) => {
-      if (controller === loading)
-        notice.textContent =
-          pct === 100
-            ? "Preparing the model…"
-            : "Downloading AI · " + pct + "%";
-    });
-    if (loading !== controller) {
-      await engine.exit();
-      return;
-    }
-    model = engine;
-    loading = null;
-    $("#setup").hidden = true;
-    $("#mode").textContent = "Qwen3 · On-device AI · Check important details";
-    update();
-    if (pending) {
-      const q = pending;
-      pending = "";
-      ask(q);
-    } else input.focus({ preventScroll: true });
-  } catch (e) {
-    if (loading !== controller) return;
-    loading = null;
-    activate.textContent = "Retry";
-    notice.textContent =
-      "Couldn’t load AI. Check storage and network, or try a recent desktop browser.";
-  }
-};
 function openChat(q) {
   if (!modal.open) modal.showModal();
-  if (!model) {
-    offer(q || "");
-    activate.focus({ preventScroll: true });
-    return;
-  }
   if (q) ask(q);
   else input.focus({ preventScroll: true });
 }
 async function ask(raw) {
   raw = raw.trim();
   if (!raw || job) return;
-  if (!model) return offer(raw);
+
   voice.interrupt();
   if (/hire|hiring|role|job opening|brief|project idea/i.test(raw)) {
     const a = $(".direct a");
@@ -1023,7 +780,7 @@ async function ask(raw) {
       );
     a.textContent = "Review email draft ↗";
   }
-  const { matches, system } = contextFor(raw, topic);
+  const { matches } = contextFor(raw, topic);
   const ticket = ++epoch,
     controller = (job = new AbortController());
   update();
@@ -1034,7 +791,7 @@ async function ask(raw) {
   log.scrollTop = log.scrollHeight;
   let text;
   try {
-    text = await generate(model, system, historyTurns, raw, controller.signal);
+    text = await generate(historyTurns, raw, controller.signal);
     if (ticket !== epoch) return;
     topic = matches[0] ?? -1;
     historyTurns.push(
@@ -1077,9 +834,10 @@ async function ask(raw) {
     );
   } catch (e) {
     if (ticket !== epoch) return;
+    const note = notes[matches[0]] || (/project/i.test(raw) ? directory : bio);
     el.textContent =
-      "I couldn’t finish that answer. Try a shorter question or restart the chat.";
-    voice.stop();
+      (endpoint ? "Cloud AI unavailable. " : "") + "Profile notes · " + note;
+    voice.stop("Voice chat paused. You can retry or email Jaymin.");
   } finally {
     if (ticket === epoch) {
       el.classList.remove("thinking");
