@@ -12,7 +12,7 @@
     <link rel="icon" href="jp-photo.jpg" />
     <link rel="stylesheet" href="atelier.css" />
     <link rel="stylesheet" href="talk.css" />
-    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="studio.css?v=cinema1" />
   </head>
   <body>
     <a class="skip" href="#about">Skip intro</a>
@@ -80,9 +80,14 @@
     </div>
     <div id="intro">
       <div class="pin">
-        <img class="still" alt="" src="jp-photo.jpg" /><canvas
+        <img
+          class="still"
+          fetchpriority="high"
+          alt="Jaymin in a burgundy blazer working at a laptop, AI illustration"
+          src="desk.jpg"
+        /><canvas
           id="stage"
-          aria-label="A 3D portrait of Jaymin typing on a laptop"
+          aria-label="A 3D view of typing hands and a laptop displaying Jaymin’s code"
         ></canvas>
         <div class="left lead">
           <small>Portfolio &nbsp;/&nbsp; 2026</small>
@@ -96,7 +101,7 @@
           <a href="#work">Explore my work ↘</a>
         </div>
         <div class="ink lead">
-          at my desk<svg viewBox="0 0 110 65">
+          in my element<svg viewBox="0 0 110 65">
             <path
               d="M100 4Q82 56 11 54L28 41M11 54L32 62"
               fill="none"
@@ -106,6 +111,11 @@
           </svg>
         </div>
         <div class="veil"></div>
+        <div class="chapter" aria-hidden="true">
+          <span>01</span>
+          <div></div>
+          <span>03</span>
+        </div>
         <a class="enter" href="#about">Scroll to enter <span>↓</span></a
         ><button id="motion" aria-label="Pause animation">Ⅱ</button>
       </div>
@@ -680,7 +690,7 @@
       </div>
     </div>
     <script src="conversation.js"></script>
-    <script src="studio.js"></script>
-    <script defer src="scene.js"></script>
+    <script src="studio.js?v=cinema1"></script>
+    <script defer src="scene.js?v=cinema1"></script>
   </body>
 </html>
