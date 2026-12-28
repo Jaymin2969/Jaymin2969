@@ -1,60 +1,33 @@
-# The Flashpoint: Mastering the Speed of Innovation
-<div align="center">
+# Jaymin Patel
 
-<img width="340" height="340" alt="jaymin_tech_banner_1772133731804"
-src="https://github.com/user-attachments/assets/3bc4b4d5-68de-408b-b178-d60437e757a2" />
+**Senior full-stack & mobile developer** · 7+ years building web, mobile and streaming applications.
 
-</div>
+I work across React Native apps, React interfaces and Node.js APIs. My latest projects explore two decisions engineering teams make every day. Has someone reported this bug before? Who should handle this ticket?
 
+## AI projects you can try
 
-![Typing Animation](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&color=F7DF1E&center=true&vCenter=true&width=700&lines=I+am+Jaymin+Patel.;Senior+Fullstack+%2B+Mobile+Architect.;I+build+and+ship+faster+than+thought.;7+Years+of+Engineering+Excellence.)
+Both demos run in your browser. No account or API key required.
 
----
+### [Issue Echo](https://jaymin2969.github.io/issue-echo/) · Semantic search
 
-### About Me
+Compare a bug report against a backlog using MiniLM embeddings and a TF-IDF baseline. Try the sample in both modes to see how a password reset issue surfaces even when the wording changes.
 
-I am a **Senior Fullstack & Mobile Architect** with over 7 years of deep-tech experience. I don't just write code; I engineer solutions that are scalable, high-performance, and user-centric.
+[Try Issue Echo](https://jaymin2969.github.io/issue-echo/) · [Source and tests](https://github.com/Jaymin2969/issue-echo)
 
----
+### [Queue Teacher](https://jaymin2969.github.io/queue-teacher/) · Explainable classification
 
-### Player Card: Senior Engineer Level 100
+Train a ticket router from examples you can edit. Inspect the words behind a suggestion, see when the model defers to a person, and check predictions on held-out examples.
 
-| Specialization | Expertise Level | Weapon of Choice |
-| :--- | :--- | :--- |
-| **Mobile Development** | Master | React Native |
-| **Backend Architecture** | Expert | Node.js / Express |
-| **UI/UX Engineering** | Specialist | React / Next.js |
-| **Streaming / OTT** | Specialist | HLS/DASH / DRM |
+[Try Queue Teacher](https://jaymin2969.github.io/queue-teacher/) · [Source and tests](https://github.com/Jaymin2969/queue-teacher)
 
----
+## Web and mobile development
 
-### Tech Stack
+- **Interfaces** · React Native, React, Next.js, TypeScript
+- **APIs and data** · Node.js, Express, GraphQL, Firebase, PostgreSQL, MongoDB
+- **Video** · Android TV, Apple TV, HLS, DASH, DRM
 
-- **Langs:** JavaScript, TypeScript, PHP
-- - **Frontend:** React, Next.js, HTML5, CSS3
-  - - **Mobile:** React Native, Android TV, Apple TV
-    - - **Backend:** Node.js, Express, GraphQL, Firebase
-      - - **DBs:** MongoDB, MySQL, PostgreSQL
-       
-        - ---
+[Dynamic Job Board](https://github.com/Jaymin2969/Dynamic-Job-Board) · [Expense Tracker](https://github.com/Jaymin2969/Expense-Tracker) · [Spa Booking System](https://github.com/Jaymin2969/spa-booking-system)
 
-        ### Performance Metrics
+## Get in touch
 
-        ![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Jaymin2969&show_icons=true&theme=reactive&hide_border=true&bg_color=0D1117&text_color=FFFFFF&icon_color=F7DF1E)
-
-        ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Jaymin2969&layout=compact&theme=reactive&hide_border=true&bg_color=0D1117&text_color=FFFFFF)
-
-        ![Streak](https://github-readme-streak-stats.herokuapp.com/?user=Jaymin2969&theme=tokyonight&hide_border=true&background=0D1117)
-
-        ![Trophies](https://github-profile-trophy.vercel.app/?username=Jaymin2969&theme=tokyonight&no-bg=true&margin-w=4)
-
-        ---
-
-        ### Contact Info
-
-        - [pateljaymin2969@gmail.com](mailto:pateljaymin2969@gmail.com)
-        - - [LinkedIn](https://linkedin.com/in/jayminpatel)
-          - - [Telegram](https://t.me/jayminpatel)
-           
-            - *"Always shipping. Always learning. Always fast."*
-            - 
+[Email](mailto:pateljaymin2969@gmail.com) · [LinkedIn](https://linkedin.com/in/jayminpatel) · [Telegram](https://t.me/jayminpatel)
