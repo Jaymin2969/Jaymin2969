@@ -64,6 +64,21 @@ $("#motion").onclick = () => {
 motion();
 const cases = [
   [
+    "A café owner needs to know what to order and what will run out before delivery. Stockroom compares forecasts, simulates a budget and prepares a draft for review. The same planning engine powers a browser app and four read-only MCP tools.",
+    [
+      "Daily sales → validated snapshot",
+      "Each SKU needs 42 consecutive days. The importer rejects missing dates and inconsistent closing snapshots. Imported sales stay in the browser.",
+    ],
+    [
+      "Rolling validation → forecast",
+      "Weekly repeat, a 14-day average and ridge trend compete on historical weeks. In a separate synthetic holdout, the selected model beat weekly repeat on three of six items.",
+    ],
+    [
+      "Budget → reviewed draft",
+      "The planner funds earliest shortages first. It can’t fix an early shortage with a late delivery. An MCP assistant can compare plans and explain quantities. Only the browser exports a reviewed draft.",
+    ],
+  ],
+  [
     "A missing password reset email can be described without the word “password”. Issue Echo compares semantic retrieval with a keyword baseline so a reviewer can see which reports move up.",
     [
       "Bug report + backlog",
@@ -193,6 +208,7 @@ function ask(raw) {
       contact,
     );
   let idx = [
+    /stockroom|inventory|mcp|agent|forecast|reorder|business|stockout|supply|retail|sales|budget/,
     /search|echo|duplicate|semantic|embedding|minilm|tf-idf|nlp/,
     /queue|teacher|ticket|classif|bayes|routing|triage/,
     /photo|vision|datepe|face|media.?pipe/,
@@ -226,7 +242,7 @@ function ask(raw) {
     )
   )
     return answer(
-      "Jaymin Patel has 7+ years in web and mobile development, including streaming apps for Android TV and Apple TV. His applied AI portfolio covers text retrieval, ticket routing and photo analysis.",
+      "Jaymin Patel has 7+ years in web and mobile development, including streaming apps for Android TV and Apple TV. His applied AI portfolio covers demand forecasting, MCP tools, semantic search and computer vision.",
       [["View profile JSON", "profile.json"], ...contact],
     );
   if (
@@ -235,12 +251,12 @@ function ask(raw) {
     )
   )
     return answer(
-      "AI tools include Transformers.js, MiniLM, MediaPipe and BlazeFace. For products, Jaymin works with TypeScript, React, React Native, Next.js, Node.js, GraphQL and PostgreSQL. His streaming work includes HLS, DASH and DRM.",
+      "AI work includes MCP tools, ridge regression, time-series validation, Transformers.js, MiniLM, MediaPipe and BlazeFace. For products, Jaymin works with TypeScript, React, React Native, Next.js, Node.js, GraphQL and PostgreSQL. His streaming work includes HLS, DASH and DRM.",
       [["Full skills list", "profile.json"]],
     );
   if (/architecture|system design|privacy|local|on.device|security/.test(q))
     return answer(
-      "These three projects run inference in the browser. That keeps input on the device and removes the inference server, at the cost of model downloads and device-dependent performance. Choose a data flow to inspect.",
+      "Stockroom separates forecasting from the assistant. A local MCP server exposes four read-only tools. The browser uses the same planning code and requires a human to review the draft. Choose a project to inspect its data flow.",
       all,
     );
   if (
@@ -249,7 +265,7 @@ function ask(raw) {
     )
   )
     return answer(
-      "Issue Echo finds similar bug reports. Queue Teacher learns where to route tickets. DatePe analyzes photo quality on-device. Pick one to explore its architecture.",
+      "Start with Stockroom Agent for demand forecasting and MCP integration. Issue Echo finds duplicate bugs, Queue Teacher routes tickets and DatePe analyzes photos locally.",
       all,
     );
   if (/^(hi|hello|hey)\b/.test(q))
@@ -288,7 +304,9 @@ function init(data) {
       }),
   );
   select(0);
-  answer("Hi, I’m Jaymin’s portfolio guide. What would you like to explore?");
+  answer(
+    "Hi, I’m Jaymin’s guide. Want to see how Stockroom Agent plans inventory?",
+  );
 }
 init({
   name: "Jaymin Patel",
@@ -300,6 +318,22 @@ init({
     github: "https://github.com/Jaymin2969",
   },
   ai_projects: [
+    {
+      name: "Stockroom Agent",
+      focus: "Demand forecasting and MCP tools",
+      skills: [
+        "Time-series forecasting",
+        "Ridge regression",
+        "Rolling validation",
+        "MCP tool design",
+        "Scenario planning",
+        "Human review",
+      ],
+      repository: "https://github.com/Jaymin2969/stockroom-agent",
+      implementation:
+        "https://github.com/Jaymin2969/stockroom-agent/blob/master/server.mjs",
+      demo: "https://jaymin2969.github.io/stockroom-agent/",
+    },
     {
       name: "Issue Echo",
       focus: "Semantic search",

@@ -12,6 +12,21 @@
   },
   "ai_projects": [
     {
+      "name": "Stockroom Agent",
+      "focus": "Demand forecasting and MCP tools",
+      "skills": [
+        "Time-series forecasting",
+        "Ridge regression",
+        "Rolling validation",
+        "MCP tool design",
+        "Scenario planning",
+        "Human review"
+      ],
+      "repository": "https://github.com/Jaymin2969/stockroom-agent",
+      "implementation": "https://github.com/Jaymin2969/stockroom-agent/blob/master/server.mjs",
+      "demo": "https://jaymin2969.github.io/stockroom-agent/"
+    },
+    {
       "name": "Issue Echo",
       "focus": "Semantic search",
       "skills": [

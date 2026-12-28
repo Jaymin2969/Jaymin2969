@@ -11,7 +11,15 @@
 
 I’m **Jaymin Patel**, a senior full-stack and mobile developer with 7+ years building web, mobile and streaming applications. My current work focuses on running AI in the browser so people can search, classify and analyze their own data on their devices.
 
-### Three engineering decisions you can inspect
+### Featured project · [Stockroom Agent](https://jaymin2969.github.io/stockroom-agent/)
+
+**What should a café reorder if demand rises 20% and the spending cap is ₹50,000?** Open the sample and enter `Demand up 20% under 50000`. Inspect which items run out before delivery, trace the forecast back to daily sales and review a purchase draft.
+
+Three models compete on rolling validation windows. A shared planning engine powers the browser and four read-only **Model Context Protocol (MCP)** tools for AI assistants. The browser uses local commands and keeps purchase decisions with the operator.
+
+[Live planner ↗](https://jaymin2969.github.io/stockroom-agent/) · [Architecture and setup](https://github.com/Jaymin2969/stockroom-agent) · [MCP implementation](https://github.com/Jaymin2969/stockroom-agent/blob/master/server.mjs) · [Held-out evaluation](https://github.com/Jaymin2969/stockroom-agent#forecast-evaluation)
+
+### More applied AI projects
 
 **01 &nbsp; / &nbsp; [Issue Echo](https://jaymin2969.github.io/issue-echo/) · Semantic search**
 
