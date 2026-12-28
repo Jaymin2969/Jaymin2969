@@ -392,7 +392,7 @@ function answer(text, links = []) {
 }
 const contact = [
   ["Email Jaymin ↗", "mailto:pateljaymin2969@gmail.com"],
-  ["LinkedIn ↗", "https://linkedin.com/in/jayminpatel"],
+  ["LinkedIn ↗", "https://www.linkedin.com/in/jaymin-patel-100527238/"],
 ];
 const modal = $("dialog"),
   input = $("input");
@@ -768,7 +768,7 @@ init({
   experience: { years_minimum: 7, area: "Web and mobile development" },
   contact: {
     email: "pateljaymin2969@gmail.com",
-    linkedin: "https://linkedin.com/in/jayminpatel",
+    linkedin: "https://www.linkedin.com/in/jaymin-patel-100527238/",
     github: "https://github.com/Jaymin2969",
   },
   ai_projects: [

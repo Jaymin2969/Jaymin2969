@@ -1,7 +1,9 @@
 [![Jaymin Patel · Applied AI and software architecture · Talk to my portfolio guide](welcome.svg)](https://jaymin2969.github.io/Jaymin2969/#ask)
 
+<p align="center"><strong>Open to remote full-time and contract roles worldwide</strong> · Surat, India<br>React · Next.js · Node.js · React Native · Applied AI<br><a href="https://jaymin2969.github.io/Jaymin2969/">Portfolio</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#showcase">Project demos</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Get in touch</a></p>
+
 <p align="center">
-<a href="https://jaymin2969.github.io/Jaymin2969/#work"><img src="tour.svg" alt="Explore architecture" width="24%"></a><a href="mailto:jayminPatel4998@gmail.com"><img src="email.svg" alt="Email Jaymin" width="24%"></a><a href="https://linkedin.com/in/jayminpatel"><img src="network.svg" alt="LinkedIn" width="24%"></a><a href="https://t.me/jayminpatel"><img src="message.svg" alt="Telegram" width="24%"></a></p>
+<a href="https://jaymin2969.github.io/Jaymin2969/#work"><img src="tour.svg" alt="Explore architecture" width="24%"></a><a href="mailto:jayminPatel4998@gmail.com"><img src="email.svg" alt="Email Jaymin" width="24%"></a><a href="https://www.linkedin.com/in/jaymin-patel-100527238/"><img src="network.svg" alt="LinkedIn" width="24%"></a><a href="https://t.me/jayminpatel"><img src="message.svg" alt="Telegram" width="24%"></a></p>
 
 <p align="center"><strong>Call Jaymin · +91 75750 69128</strong> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Contact options ↗</a></p>
 
