@@ -773,3 +773,43 @@ details a {
     display: none;
   }
 }
+
+.quick-contact,
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.phone {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.phone svg {
+  color: var(--blue);
+}
+@media (max-width: 1100px) {
+  .phone span {
+    display: none;
+  }
+  .phone {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+  .quick-contact {
+    gap: 8px;
+    margin-left: auto;
+  }
+}
+@media (max-width: 380px) {
+  .quick-contact .resume {
+    padding-inline: 10px;
+  }
+  .direct a {
+    font-size: 12px;
+  }
+}

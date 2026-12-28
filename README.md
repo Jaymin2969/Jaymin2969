@@ -3,6 +3,8 @@
 <p align="center">
 <a href="https://jaymin2969.github.io/Jaymin2969/#work"><img src="tour.svg" alt="Explore architecture" width="24%"></a><a href="mailto:jayminPatel4998@gmail.com"><img src="email.svg" alt="Email Jaymin" width="24%"></a><a href="https://linkedin.com/in/jayminpatel"><img src="network.svg" alt="LinkedIn" width="24%"></a><a href="https://t.me/jayminpatel"><img src="message.svg" alt="Telegram" width="24%"></a></p>
 
+<p align="center"><strong>Call Jaymin · +91 75750 69128</strong> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Contact options ↗</a></p>
+
 [![Stockroom Agent — inventory forecasting and MCP tools. Open planner](forecast.svg)](https://jaymin2969.github.io/stockroom-agent/)
 
 [![Issue Echo — semantic search. Find duplicate bugs](matching.svg)](https://jaymin2969.github.io/issue-echo/)
