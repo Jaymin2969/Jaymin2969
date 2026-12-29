@@ -32,15 +32,19 @@ Three models compete on rolling validation windows. A shared planning engine pow
 
 ### More applied AI projects
 
-**01 &nbsp; / &nbsp; [Issue Echo](https://jaymin2969.github.io/issue-echo/) · Semantic search**
+**01 &nbsp; / &nbsp; [Kindred](https://jaymin2969.github.io/kindred-wardrobe-web/) · On-device computer vision**
+
+How can shoppers preview an outfit without sending their photos to a server? Kindred’s private mode uses MediaPipe pose detection and segmentation to place garments and match portrait lighting in a 2D preview. Try the sample wardrobe on mobile or [inspect the fitting code ↗](https://github.com/Jaymin2969/kindred-wardrobe-web/blob/main/device.js).
+
+**02 &nbsp; / &nbsp; [Issue Echo](https://jaymin2969.github.io/issue-echo/) · Semantic search**
 
 Can a bug report match another one with no keywords in common? Compare TF-IDF with quantized MiniLM embeddings in Transformers.js. The keyword path works immediately. The semantic path downloads the model on demand. [Inspect the ranking code ↗](https://github.com/Jaymin2969/issue-echo/blob/master/model.mjs)
 
-**02 &nbsp; / &nbsp; [Queue Teacher](https://jaymin2969.github.io/queue-teacher/) · Explainable machine learning**
+**03 &nbsp; / &nbsp; [Queue Teacher](https://jaymin2969.github.io/queue-teacher/) · Explainable machine learning**
 
 When should a ticket go to a person? Train a Naive Bayes classifier, inspect the words behind its suggestion and see how often it defers in leave-one-out evaluation. [Inspect the review logic ↗](https://github.com/Jaymin2969/queue-teacher/blob/master/model.mjs)
 
-**03 &nbsp; / &nbsp; [DatePe Photo Studio](https://github.com/Jaymin2969/datepe-photo-analyzer) · Computer vision**
+**04 &nbsp; / &nbsp; [DatePe Photo Studio](https://github.com/Jaymin2969/datepe-photo-analyzer) · Computer vision**
 
 How can a browser assess a photo without uploading it? MediaPipe and BlazeFace locate the face locally. Separate measurement and scoring functions make the output easier to audit. [Inspect the vision pipeline ↗](https://github.com/Jaymin2969/datepe-photo-analyzer/blob/HEAD/public/vision.js)
 
