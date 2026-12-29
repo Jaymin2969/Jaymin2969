@@ -11,6 +11,12 @@
     "github": "https://github.com/Jaymin2969",
     "phone": "+91 75750 69128"
   },
+  "featured_launch": {
+    "name": "Kindred",
+    "focus": "AI wardrobe styling, color extraction and outfit ranking",
+    "demo": "https://jaymin2969.github.io/kindred-wardrobe-web/",
+    "repository": "https://github.com/Jaymin2969/kindred-wardrobe-web"
+  },
   "ai_projects": [
     {
       "name": "Stockroom Agent",

@@ -7,6 +7,16 @@
 
 <p align="center"><strong>Call Jaymin · +91 75750 69128</strong> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Contact options ↗</a></p>
 
+## Kindred · AI wardrobe stylist
+
+**“What can I wear to an interview with clothes I already own?”**
+
+I built and launched Kindred to answer that question. It extracts colors from clothing photos, ranks outfits for the occasion and lets you ask a stylist follow-up questions about shoes or accessories.
+
+**[Try Kindred ↗](https://jaymin2969.github.io/kindred-wardrobe-web/)** · [Explore the code](https://github.com/Jaymin2969/kindred-wardrobe-web) · [See how outfits are ranked](https://github.com/Jaymin2969/kindred-wardrobe-web/blob/main/style-rank.js)
+
+## More applied AI projects
+
 [![Stockroom Agent — inventory forecasting and MCP tools. Open planner](forecast.svg)](https://jaymin2969.github.io/stockroom-agent/)
 
 [![Issue Echo — semantic search. Find duplicate bugs](matching.svg)](https://jaymin2969.github.io/issue-echo/)
