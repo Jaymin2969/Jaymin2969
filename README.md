@@ -7,15 +7,7 @@
 
 <p align="center"><strong>Call Jaymin · +91 75750 69128</strong> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Contact options ↗</a></p>
 
-## Kindred · AI wardrobe stylist
-
-**“What can I wear to an interview with clothes I already own?”**
-
-I built and launched Kindred to answer that question. It extracts colors from clothing photos, ranks outfits for the occasion and lets you ask a stylist follow-up questions about shoes or accessories.
-
-**[Try Kindred ↗](https://jaymin2969.github.io/kindred-wardrobe-web/)** · [Explore the code](https://github.com/Jaymin2969/kindred-wardrobe-web) · [See how outfits are ranked](https://github.com/Jaymin2969/kindred-wardrobe-web/blob/main/style-rank.js)
-
-## More applied AI projects
+[![Kindred — AI wardrobe stylist. Try Kindred](kindred.svg)](https://jaymin2969.github.io/kindred-wardrobe-web/)
 
 [![Stockroom Agent — inventory forecasting and MCP tools. Open planner](forecast.svg)](https://jaymin2969.github.io/stockroom-agent/)
 
@@ -32,7 +24,32 @@ I built and launched Kindred to answer that question. It extracts colors from cl
 
 I’m **Jaymin Patel**, a senior full-stack and mobile developer with 7+ years building web, mobile and streaming applications. My current work focuses on running AI in the browser so people can search, classify and analyze their own data on their devices.
 
-### Featured project · [Stockroom Agent](https://jaymin2969.github.io/stockroom-agent/)
+#[![Kindred — AI wardrobe stylist. Try Kindred](kindred.svg)](https://jaymin2969.github.io/kindred-wardrobe-web/)
+
+[![Stockroom Agent — inventory forecasting and MCP tools. Open planner](forecast.svg)](https://jaymin2969.github.io/stockroom-agent/)
+
+[![Issue Echo — semantic search. Find duplicate bugs](matching.svg)](https://jaymin2969.github.io/issue-echo/)
+
+[![Queue Teacher — classify support tickets](routing.svg)](https://jaymin2969.github.io/queue-teacher/)
+
+[![DatePe Photo Studio — local computer vision. View source](scan.svg)](https://github.com/Jaymin2969/datepe-photo-analyzer)
+
+<details>
+<summary><strong>Technical notes, source code and experience</strong></summary>
+
+## Applied AI & software architecture
+
+I’m **Jaymin Patel**, a senior full-stack and mobile developer with 7+ years building web, mobile and streaming applications. My current work focuses on running AI in the browser so people can search, classify and analyze their own data on their devices.
+
+### Kindred · AI wardrobe stylist
+
+**“What can I wear to an interview with clothes I already own?”**
+
+I built and launched Kindred to answer that question. It extracts colors from clothing photos, ranks outfits for the occasion and lets you ask a stylist follow-up questions about shoes or accessories.
+
+**[Try Kindred ↗](https://jaymin2969.github.io/kindred-wardrobe-web/)** · [Explore the code](https://github.com/Jaymin2969/kindred-wardrobe-web) · [See how outfits are ranked](https://github.com/Jaymin2969/kindred-wardrobe-web/blob/main/style-rank.js)
+
+### [Stockroom Agent](https://jaymin2969.github.io/stockroom-agent/)
 
 **What should a café reorder if demand rises 20% and the spending cap is ₹50,000?** Open the sample and enter `Demand up 20% under 50000`. Inspect which items run out before delivery, trace the forecast back to daily sales and review a purchase draft.
 
