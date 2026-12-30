@@ -1,11 +1,28 @@
 [![Jaymin Patel · Applied AI and software architecture · Talk to my portfolio guide](welcome.svg)](https://jaymin2969.github.io/Jaymin2969/#ask)
 
-<p align="center"><strong>Available now for remote full-time or contract work</strong> · Surat, India<br>React · TypeScript · Node.js · React Native · Applied AI<br><a href="https://jaymin2969.github.io/Jaymin2969/">Portfolio</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#showcase">Project demos</a> · <a href="https://jaymin2969.github.io/Jaymin2969/Jaymin-Patel.pdf">Résumé</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Get in touch</a></p>
+<p align="center"><strong>Available now for remote full-time or contract work</strong> · Surat, India<br><strong>Applied AI</strong> · LLM APIs · Tool calling · MCP · Semantic search · On-device inference<br>
+<strong>Web &amp; mobile</strong> · React · Next.js · TypeScript · React Native · Flutter · Angular<br>
+<strong>Backend &amp; cloud</strong> · Node.js · Python · Java · AWS · Azure · Docker · CI/CD<br><a href="https://jaymin2969.github.io/Jaymin2969/">Portfolio</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#showcase">Project demos</a> · <a href="https://jaymin2969.github.io/Jaymin2969/Jaymin-Patel.pdf">Résumé</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Get in touch</a></p>
 
 <p align="center">
 <a href="https://jaymin2969.github.io/Jaymin2969/#work"><img src="tour.svg" alt="Explore architecture" width="24%"></a><a href="mailto:pateljaymin2969@gmail.com"><img src="email.svg" alt="Email Jaymin" width="24%"></a><a href="https://www.linkedin.com/in/jaymin-patel-100527238/"><img src="network.svg" alt="LinkedIn" width="24%"></a><a href="https://t.me/jayminpatel"><img src="message.svg" alt="Telegram" width="24%"></a></p>
 
 <p align="center"><strong>Call Jaymin · +91 75750 69128</strong> · <a href="https://wa.me/917575069128">WhatsApp</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Contact options ↗</a></p>
+
+<details>
+<summary><strong>More technical skills</strong></summary>
+
+**Applied AI** · LLM APIs · MCP · tool calling · structured outputs · local inference · Transformers.js · SmolLM2 · MiniLM embeddings · MediaPipe · human review · IoT integrations
+
+**Web & mobile** · React · Next.js · React Native · Angular · Flutter · Ionic · Redux · TypeScript · JavaScript · HTML · CSS · Bootstrap · Android · Android TV · Apple TV · HLS · DASH · DRM
+
+**Backend & storage** · Node.js · Python · Java · Spring Boot · PHP · Express · GraphQL · Hibernate · PostgreSQL · MySQL · MongoDB · Firebase · Azure SQL · Cosmos DB
+
+**Cloud & data** · AWS S3 · Azure App Service · Functions · Blob Storage · Key Vault · API Management · Service Bus · Event Hubs · Data Factory · Data Lake · Synapse · Databricks
+
+**Delivery** · Docker · AKS · Git · Bitbucket · Jenkins · YAML pipelines · CI/CD · code review · release planning
+
+</details>
 
 [![Kindred — AI wardrobe stylist. Try Kindred](kindred.svg)](https://jaymin2969.github.io/kindred-wardrobe-web/)
 
