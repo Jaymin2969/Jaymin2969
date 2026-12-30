@@ -187,9 +187,33 @@ const notes = [
   "DatePe Photo Studio is a computer vision prototype. MediaPipe and BlazeFace detect faces locally in the browser. Separate rules measure photo quality and export a report. No identity recognition or image upload.",
 ];
 const bio =
-  "Jaymin Patel is a senior full-stack and mobile developer with 7+ years in web and mobile development. The 7+ years refer to web and mobile only. Duration of AI experience is not listed. He builds applied AI tools. Skills include JavaScript, TypeScript, React, React Native, Next.js, Node.js, GraphQL, PostgreSQL, Firebase, and video streaming on Android TV and Apple TV using HLS, DASH and DRM.";
+  "Jaymin has 5 years of professional experience and 7+ years in software overall, including projects. He builds React and React Native apps, Node.js APIs and AI tools. He is available for remote work from Surat, India.";
 const directory =
-  "Projects: Stockroom Agent (inventory forecasting), Issue Echo (semantic bug search), Queue Teacher (support ticket classification), DatePe Photo Studio (photo quality).";
+  "Try Stockroom Agent for read-only MCP tools, Showra for product recognition, Kindred for on-device vision, Ladlio for local forecasting and Issue Echo for semantic bug search. Jaymin also built Queue Teacher and DatePe Photo Studio.";
+
+// Answer verified hiring facts here so an older model response can't change them.
+function profileAnswer(question) {
+  if (/\b(?:e-?mail|contact|reach (?:jaymin|him))\b/i.test(question))
+    return "Email Jaymin at pateljaymin2969@gmail.com. He is available for remote work from Surat, India.";
+  if (/\b(?:how many years|how long|years of experience|overall experience|professional experience|who is jaymin|tell me about jaymin)\b/i.test(question))
+    return bio;
+  if (/\b(?:showra|ladlio|kindred)\b/i.test(question) && /\b(?:compare|versus|and)\b/i.test(question))
+    return null;
+  if (/\bshowra\b/i.test(question))
+    return "Showra is a video editor. Its on-device scanner suggests product labels from a photo or video frame. The user reviews them before the app fills empty fields, so it does not overwrite existing edits.";
+  if (/\bladlio\b/i.test(question))
+    return "Ladlio estimates portions per dish from seven similar sales days. The forecast weights recency and weekday. Cost checks use rules rather than generated answers.";
+  if (/\bkindred\b/i.test(question))
+    return "Kindred ranks outfits and uses pose detection for a private preview. Jaymin also wrote a separate Web Worker that runs quantized SmolLM2 with Transformers.js for local text generation.";
+  if (/\b(?:iot|device integration)\b/i.test(question))
+    return "Jaymin connected devices to APIs using Node.js and Python, validated tool inputs and processed messages. He packaged services with Docker and worked with Azure Functions, Event Hubs and Service Bus.";
+  if (/\b(?:LLMs?|AI APIs?|language models?)\b/i.test(question))
+    return "This guide calls an AI endpoint through a Cloudflare Worker, checks the JSON response and falls back to project notes on failure. Kindred has a separate local SmolLM2 worker. Stockroom Agent exposes four read-only MCP tools; its browser commands do not call an LLM.";
+  if (/\b(?:mobile experience|react native experience)\b/i.test(question))
+    return "Jaymin led a React Native team and built audio practice and in-app purchases for E-Swar. He took Quara Finance and Home Owner through Google Play review. His on-device AI demos, including Showra and Kindred, are separate web projects.";
+  if (/^what has jaymin built\??$/i.test(question)) return directory;
+  return null;
+}
 function contextFor(question, prior) {
   let matches = tags.flatMap((r, i) => (r.test(question) ? [i] : []));
   if (
@@ -486,7 +510,7 @@ function reset() {
   topic = -1;
 
   input.value = "";
-  $(".direct a").href = "mailto:jayminPatel4998@gmail.com";
+  $(".direct a").href = "mailto:pateljaymin2969@gmail.com";
   $(".direct a").textContent = "Email Jaymin ↗";
 
   welcome();
@@ -514,7 +538,7 @@ async function ask(raw) {
   if (/hire|hiring|role|job opening|brief|project idea/i.test(raw)) {
     const a = $(".direct a");
     a.href =
-      "mailto:jayminPatel4998@gmail.com?subject=Portfolio%20enquiry&body=" +
+      "mailto:pateljaymin2969@gmail.com?subject=Portfolio%20enquiry&body=" +
       encodeURIComponent(
         "Hi Jaymin,\n\n" + raw + "\n\nCould we discuss next steps?",
       );
@@ -531,7 +555,7 @@ async function ask(raw) {
   log.scrollTop = log.scrollHeight;
   let text;
   try {
-    text = await generate(historyTurns, raw, controller.signal);
+    text = profileAnswer(raw) ?? await generate(historyTurns, raw, controller.signal);
     if (ticket !== epoch) return;
     topic = matches[0] ?? -1;
     historyTurns.push(
@@ -540,6 +564,12 @@ async function ask(raw) {
     );
     historyTurns = historyTurns.slice(-6);
     el.textContent = text;
+    for (const [name, slug] of [["Showra", "showra-web"], ["Ladlio", "ladlio"], ["Kindred", "kindred-wardrobe-web"]]) {
+      if (text.includes(name)) {
+        create(el, "br", "");
+        create(el, "a", name + " ↗").href = "https://jaymin2969.github.io/" + slug + "/";
+      }
+    }
     for (const [name, slug] of [
       ["Expense Tracker", "Expense-Tracker"],
       ["Dynamic Job Board", "Dynamic-Job-Board"],

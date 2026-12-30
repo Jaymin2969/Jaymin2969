@@ -1,23 +1,46 @@
 {
   "name": "Jaymin Patel",
-  "headline": "AI Engineer & Full Stack Developer",
+  "headline": "Full Stack & Mobile Engineer | React Native, Node.js and Applied AI",
   "experience": {
     "years_minimum": 7,
-    "area": "Web and mobile development"
+    "professional_years": 5,
+    "area": "Overall software experience includes projects, not just employment"
   },
   "contact": {
-    "email": "jayminPatel4998@gmail.com",
+    "email": "pateljaymin2969@gmail.com",
     "linkedin": "https://www.linkedin.com/in/jaymin-patel-100527238/",
     "github": "https://github.com/Jaymin2969",
     "phone": "+91 75750 69128"
   },
   "featured_launch": {
     "name": "Kindred",
-    "focus": "AI wardrobe styling, color extraction and outfit ranking",
+    "focus": "Outfit ranking, on-device pose detection and a separate SmolLM2 worker for local text generation",
     "demo": "https://jaymin2969.github.io/kindred-wardrobe-web/",
     "repository": "https://github.com/Jaymin2969/kindred-wardrobe-web"
   },
   "ai_projects": [
+    {
+      "name": "Showra",
+      "focus": "On-device product label suggestions with user review before filling empty fields",
+      "skills": ["Browser inference", "WebAssembly", "Video editing"],
+      "repository": "https://github.com/Jaymin2969/showra-web",
+      "demo": "https://jaymin2969.github.io/showra-web/"
+    },
+    {
+      "name": "Ladlio",
+      "focus": "Dish-level forecasting based on similar sales days, separate from cost rules",
+      "skills": ["Nearest neighbours", "Local forecasting", "JavaScript"],
+      "repository": "https://github.com/Jaymin2969/ladlio",
+      "demo": "https://jaymin2969.github.io/ladlio/"
+    },
+    {
+      "name": "Portfolio Guide",
+      "focus": "Conversational AI through a Cloudflare Worker with response checks, timeouts and local notes",
+      "skills": ["AI API integration", "JavaScript", "Cloudflare Workers"],
+      "repository": "https://github.com/Jaymin2969/Jaymin2969",
+      "implementation": "https://github.com/Jaymin2969/Jaymin2969/blob/master/conversation.js",
+      "demo": "https://jaymin2969.github.io/Jaymin2969/#ask"
+    },
     {
       "name": "Stockroom Agent",
       "focus": "Demand forecasting and MCP tools",
@@ -269,7 +292,7 @@
     ]
   ],
   "skills": {
-    "Applied AI": "Agent orchestration, tool calling, structured outputs, prompt engineering, RAG concepts, human review, IoT integrations, Claude, OpenAI Codex, Gemini, Antigravity",
+    "Applied AI": "LLM APIs, MCP, tool calling, structured outputs, local inference, Transformers.js, SmolLM2, MiniLM embeddings, MediaPipe, human review, IoT integrations",
     "Web & mobile": "React, Next.js, React Native, Angular, Flutter, Ionic, Redux, TypeScript, JavaScript, HTML, CSS, Bootstrap, Android, Android TV, Apple TV, HLS, DASH, DRM",
     "Backend & storage": "Node.js, Python, Java, Spring Boot, PHP, Express, GraphQL, Hibernate, PostgreSQL, MySQL, MongoDB, Firebase, Azure SQL, Cosmos DB",
     "Cloud & data": "AWS S3, Azure App Service, Functions, Blob Storage, Key Vault, API Management, Service Bus, Event Hubs, Data Factory, Data Lake, Synapse, Databricks",
