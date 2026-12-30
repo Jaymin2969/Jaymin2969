@@ -4,7 +4,7 @@
 <defs><radialGradient id="light" cx=".79" cy=".42" r=".55"><stop stop-color="#ffd182" stop-opacity=".29"/><stop offset="1" stop-color="#0c1427" stop-opacity="0"/></radialGradient></defs>
 <rect width="1080" height="304" rx="28" fill="#0c1427"/><rect width="1080" height="304" rx="28" fill="url(#light)"/>
 <g fill="none" stroke="#ffd182" opacity=".15"><circle cx="852" cy="151" r="146"/><circle cx="852" cy="151" r="124"/></g>
-<text x="46" y="54" fill="#ffd182" font-size="21" font-weight="bold" letter-spacing="3">04　/　MACHINE LEARNING</text>
+<text x="46" y="54" fill="#ffd182" font-size="21" font-weight="bold" letter-spacing="3">06　/　MACHINE LEARNING</text>
 <text x="43" y="127" fill="white" font-size="60" letter-spacing="-2" font-weight="bold">Queue Teacher</text>
 <text x="46" y="177" fill="#d6e0f7" font-size="27">Train a classifier to route support tickets.</text>
 <rect x="45" y="210" width="276" height="60" rx="30" fill="#ffd182"/>

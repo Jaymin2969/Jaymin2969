@@ -11,7 +11,9 @@
 
 [![Stockroom Agent — inventory forecasting and MCP tools. Open planner](forecast.svg)](https://jaymin2969.github.io/stockroom-agent/)
 
-<p align="center"><strong>More live demos</strong> · <a href="https://jaymin2969.github.io/showra-web/">Showra — video editing</a> · <a href="https://jaymin2969.github.io/ladlio/">Ladlio — restaurant planning</a></p>
+[![Showra — video editing and product label suggestions. Open editor](showra.svg)](https://jaymin2969.github.io/showra-web/)
+
+[![Ladlio — restaurant planning. Plan portions](ladlio.svg)](https://jaymin2969.github.io/ladlio/)
 
 [![Issue Echo — semantic search. Find duplicate bugs](matching.svg)](https://jaymin2969.github.io/issue-echo/)
 
