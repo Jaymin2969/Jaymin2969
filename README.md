@@ -1,8 +1,11 @@
 [![Jaymin Patel · Applied AI and software architecture · Talk to my portfolio guide](welcome.svg)](https://jaymin2969.github.io/Jaymin2969/#ask)
 
-<p align="center"><strong>Available now for remote full-time or contract work</strong> · Surat, India<br><strong>Applied AI</strong> · LLM APIs · Tool calling · MCP · Semantic search · On-device inference<br>
-<strong>Web &amp; mobile</strong> · React · Next.js · TypeScript · React Native · Flutter · Angular<br>
-<strong>Backend &amp; cloud</strong> · Node.js · Python · Java · AWS · Azure · Docker · CI/CD<br><a href="https://jaymin2969.github.io/Jaymin2969/">Portfolio</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#showcase">Project demos</a> · <a href="https://jaymin2969.github.io/Jaymin2969/Jaymin-Patel.pdf">Résumé</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Get in touch</a></p>
+<p align="center"><strong>Available now for remote full-time or contract work</strong> · Surat, India<br><a href="https://jaymin2969.github.io/Jaymin2969/">Portfolio</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#showcase">Project demos</a> · <a href="https://jaymin2969.github.io/Jaymin2969/Jaymin-Patel.pdf">Résumé</a> · <a href="https://jaymin2969.github.io/Jaymin2969/#hello">Get in touch</a></p>
+
+<picture>
+  <source media="(max-width: 767px)" srcset="skills-mobile.svg">
+  <img width="100%" src="skills.svg" alt="Applied AI — LLM APIs, on-device inference, Transformers.js, MCP, tool calling, semantic search, MediaPipe and Cloudflare Workers. Web and mobile — React, Next.js, TypeScript, React Native, Flutter and Angular. Backend and cloud — Node.js, Python, Java, AWS, Azure, Docker and CI/CD.">
+</picture>
 
 <p align="center">
 <a href="https://jaymin2969.github.io/Jaymin2969/#work"><img src="tour.svg" alt="Explore architecture" width="24%"></a><a href="mailto:pateljaymin2969@gmail.com"><img src="email.svg" alt="Email Jaymin" width="24%"></a><a href="https://www.linkedin.com/in/jaymin-patel-100527238/"><img src="network.svg" alt="LinkedIn" width="24%"></a><a href="https://t.me/jayminpatel"><img src="message.svg" alt="Telegram" width="24%"></a></p>
